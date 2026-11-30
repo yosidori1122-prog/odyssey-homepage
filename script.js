@@ -1,0 +1,347 @@
+/* ============================================================
+   호치민가라오케이실장.com — interactions
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var $  = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isFile = location.protocol === 'file:';
+
+  /* ---------- year ---------- */
+  var yearEl = $('#year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- toast ---------- */
+  var toast = $('#toast');
+  var toastTimer = null;
+  function showToast(html) {
+    if (!toast) return;
+    toast.innerHTML = html;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 3600);
+  }
+
+  /* ---------- progress + header + to-top ---------- */
+  var progress = $('#progress');
+  var header = $('#header');
+  var toTop = $('#toTop');
+
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+    if (header) header.classList.toggle('is-stuck', y > 12);
+    if (toTop) toTop.classList.toggle('is-show', y > 700);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---------- mobile nav ---------- */
+  var navToggle = $('#navToggle');
+  var mobileNav = $('#mobileNav');
+
+  function setMenu(open) {
+    if (!mobileNav || !navToggle) return;
+    mobileNav.classList.toggle('is-open', open);
+    mobileNav.setAttribute('aria-hidden', open ? 'false' : 'true');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    document.body.classList.toggle('nav-open', open);
+  }
+  if (navToggle) {
+    navToggle.addEventListener('click', function () {
+      setMenu(!mobileNav.classList.contains('is-open'));
+    });
+    $$('a', mobileNav).forEach(function (link) {
+      link.addEventListener('click', function () { setMenu(false); });
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setMenu(false);
+  });
+
+  /* ---------- reveal ---------- */
+  var revealItems = $$('[data-reveal]');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealItems.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  /* ---------- nav highlight ---------- */
+  var navLinks = $$('.nav a[href^="#"]');
+  var navMap = navLinks.map(function (link) { return document.querySelector(link.getAttribute('href')); });
+  if ('IntersectionObserver' in window && navLinks.length) {
+    var navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (link) { link.classList.remove('is-current'); });
+        var i = navMap.indexOf(entry.target);
+        if (i > -1) navLinks[i].classList.add('is-current');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    navMap.forEach(function (sec) { if (sec) navObserver.observe(sec); });
+  }
+
+  /* ---------- copy ---------- */
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  $$('[data-copy]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      var text = el.getAttribute('data-copy');
+      if (!text) return;
+      if (el.tagName === 'A') e.preventDefault();
+      copyText(text).then(function (ok) {
+        if (!ok) { showToast('복사가 되지 않았습니다. <b>' + text + '</b> 를 직접 입력해 주세요.'); return; }
+        if (/[A-Za-z]/.test(text)) {
+          showToast('카카오톡 ID <b>' + text + '</b> 복사 완료 — 카카오톡에서 검색해 주세요.');
+        } else {
+          showToast('<b>' + text + '</b> 복사 완료');
+        }
+      });
+    });
+  });
+
+  /* ---------- guide tabs ---------- */
+  var tabs = $$('.tab');
+  var panels = $$('.panel');
+  function selectTab(index, focus) {
+    tabs.forEach(function (tab, i) {
+      var on = i === index;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.setAttribute('tabindex', on ? '0' : '-1');
+      if (panels[i]) {
+        panels[i].classList.toggle('is-active', on);
+        if (on) panels[i].removeAttribute('hidden');
+        else panels[i].setAttribute('hidden', '');
+      }
+    });
+    if (focus && tabs[index]) tabs[index].focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(i, false); });
+    tab.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') n = 0;
+      if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+
+  /* ---------- archive filter / search / pagination ---------- */
+  var grid = $('#archiveGrid');
+  if (grid) {
+    var cards = $$('.post-card', grid);
+    var chips = $$('.chip');
+    var searchInput = $('#archiveSearch');
+    var countEl = $('#archiveCount');
+    var moreBtn = $('#archiveMore');
+    var moreCountEl = $('#archiveMoreCount');
+    var emptyEl = $('#archiveEmpty');
+    var PAGE = 12;
+    var state = { cat: 'all', q: '', shown: PAGE };
+
+    function normalize(s) {
+      return (s || '').toLowerCase().replace(/\s+/g, '');
+    }
+
+    function render() {
+      var q = normalize(state.q);
+      var matched = cards.filter(function (card) {
+        var catOk = state.cat === 'all' || card.getAttribute('data-cat') === state.cat;
+        if (!catOk) return false;
+        if (!q) return true;
+        var hay = normalize(card.getAttribute('data-search') || card.textContent);
+        return hay.indexOf(q) > -1;
+      });
+
+      cards.forEach(function (card) { card.hidden = true; });
+      matched.slice(0, state.shown).forEach(function (card) { card.hidden = false; });
+
+      var shownNow = Math.min(state.shown, matched.length);
+      if (countEl) {
+        if (!matched.length) countEl.textContent = '0편';
+        else if (matched.length <= state.shown) countEl.textContent = matched.length + '편 전체 표시';
+        else countEl.textContent = matched.length + '편 중 ' + shownNow + '편 표시';
+      }
+      if (emptyEl) emptyEl.hidden = matched.length !== 0;
+      if (moreBtn) {
+        var rest = matched.length - shownNow;
+        moreBtn.hidden = rest <= 0;
+        if (moreCountEl) moreCountEl.textContent = '(' + (rest > 0 ? rest : 0) + ')';
+      }
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('is-active'); });
+        chip.classList.add('is-active');
+        state.cat = chip.getAttribute('data-cat');
+        state.shown = PAGE;
+        render();
+      });
+    });
+
+    if (searchInput) {
+      var t = null;
+      searchInput.addEventListener('input', function () {
+        clearTimeout(t);
+        t = setTimeout(function () {
+          state.q = searchInput.value.trim();
+          state.shown = PAGE;
+          render();
+        }, 140);
+      });
+    }
+
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        state.shown += PAGE;
+        render();
+      });
+    }
+
+    render();
+  }
+
+  /* ---------- lightbox ---------- */
+  var lightbox = $('#lightbox');
+  var lightboxImg = $('#lightboxImg');
+  var lightboxCaption = $('#lightboxCaption');
+  function openLightbox(src, caption) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || '';
+    if (lightboxCaption) lightboxCaption.textContent = caption || '';
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('nav-open');
+  }
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('nav-open');
+    setTimeout(function () { if (lightboxImg) lightboxImg.src = ''; }, 300);
+  }
+  $$('[data-lightbox]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openLightbox(btn.getAttribute('data-lightbox'), btn.getAttribute('data-caption'));
+    });
+  });
+  if (lightbox) {
+    var lbClose = $('#lightboxClose');
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    $$('[data-close-lightbox]', lightbox).forEach(function (el) {
+      el.addEventListener('click', closeLightbox);
+    });
+  }
+
+  /* ---------- video modal ---------- */
+  var videoModal = $('#videoModal');
+  var videoFrame = $('#videoFrame');
+  var videoTitle = $('#videoModalTitle');
+  var videoYt = $('#videoYoutubeLink');
+  var lastFocused = null;
+
+  function openVideo(id, title) {
+    lastFocused = document.activeElement;
+    if (videoTitle) videoTitle.textContent = title || '영상';
+    if (videoYt) videoYt.href = 'https://www.youtube.com/watch?v=' + id;
+    if (isFile) {
+      window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener');
+      showToast('로컬 미리보기에서는 유튜브 새 창으로 열립니다.');
+      return;
+    }
+    if (videoFrame) {
+      videoFrame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
+        '?autoplay=1&rel=0&modestbranding=1" title="' + (title || '영상').replace(/"/g, '') +
+        '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>';
+    }
+    if (videoModal) {
+      videoModal.classList.add('is-open');
+      videoModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('nav-open');
+    }
+    var closeBtn = $('#videoClose');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeVideo() {
+    if (!videoModal) return;
+    videoModal.classList.remove('is-open');
+    videoModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('nav-open');
+    if (videoFrame) setTimeout(function () { videoFrame.innerHTML = ''; }, 250);
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+  $$('[data-video]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openVideo(btn.getAttribute('data-video'), btn.getAttribute('data-title'));
+    });
+  });
+  if (videoModal) {
+    var vClose = $('#videoClose');
+    if (vClose) vClose.addEventListener('click', closeVideo);
+    $$('[data-close-video]', videoModal).forEach(function (el) {
+      el.addEventListener('click', closeVideo);
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (lightbox && lightbox.classList.contains('is-open')) { closeLightbox(); return; }
+    if (videoModal && videoModal.classList.contains('is-open')) { closeVideo(); }
+  });
+
+  /* ---------- smooth anchor for data-copy anchors (already prevented) ---------- */
+  $$('a[href^="#"]').forEach(function (link) {
+    if (link.hasAttribute('data-copy')) return;
+    link.addEventListener('click', function (e) {
+      var id = link.getAttribute('href');
+      if (id === '#' || id.length < 2) return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      setMenu(false);
+      var top = target.getBoundingClientRect().top + window.scrollY - 88;
+      window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', id);
+    });
+  });
+})();
