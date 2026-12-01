@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261202">
+<link rel="stylesheet" href="styles.css?v=20261203">
 
 <script type="application/ld+json">
 {
@@ -518,11 +518,19 @@
       </div>
 
       <div class="price-more" data-reveal>
-        <div class="price-more-txt">
-          <strong>6인 이상</strong>
-          <span>6인 이상은 2세트·3세트를 붙여서 계산하는 인원이라 1~5인 정찰표 금액이 그대로 맞지 않습니다. 다만 세트가 붙을 때 <b>중복되는 마담팁·웨이터팁이 빠지기 때문에</b> 표 금액을 단순히 더한 것보다 유리하게 맞춰 드립니다. 인원과 구성을 알려 주시면 그에 맞게 따로 계산해 안내드립니다.</span>
+        <div class="pm-main">
+          <p class="pm-head"><span class="pm-chip">6인 이상</span><strong>세트가 붙어도 <em>팁은 두 번 내지 않습니다</em></strong></p>
+          <p class="pm-text">6인 이상은 2세트·3세트를 붙여 계산하는 인원이라 1~5인 정찰표 금액이 그대로 맞지 않습니다. 다만 세트가 붙을 때 <mark class="pm-mark">중복되는 마담팁·웨이터팁이 빠지기 때문에</mark> 표 금액을 단순히 더한 것보다 유리하게 맞춰 드립니다. 인원과 구성을 알려 주시면 그에 맞게 따로 계산해 안내드립니다.</p>
+          <ol class="pm-steps">
+            <li><span class="pm-n">1</span>세트 금액 합산</li>
+            <li class="is-key"><span class="pm-n">2</span><b>겹치는 마담팁 50,000동 · 웨이터팁 30,000동 제외</b></li>
+            <li><span class="pm-n">3</span>인원·구성 맞춘 금액 안내</li>
+          </ol>
         </div>
-        <a class="btn btn-line" href="#contact" data-copy="KTVLEE"><svg class="ic"><use href="#i-kakao"></use></svg> 6인 이상 문의</a>
+        <div class="pm-side">
+          <span class="pm-save">세트 1개당<b>80,000동</b>이 겹칩니다</span>
+          <a class="btn btn-gold" href="#contact" data-copy="KTVLEE"><svg class="ic"><use href="#i-kakao"></use></svg> 6인 이상 문의</a>
+        </div>
       </div>
 
       <div class="price-notes">
@@ -903,12 +911,12 @@
           </span>
         </button>
 
-        <button class="g9-card" type="button" data-guide="dining" data-reveal style="--d:.24s">
-          <span class="g9-thumb"><img src="assets/guides/dining.jpg" alt="호치민 맛집 — 촛불 아래 화덕 피자와 부라타" loading="lazy" width="1200" height="800"><span class="g9-no">07</span><span class="g9-tag">DINING</span></span>
+        <button class="g9-card g9-card--live" type="button" data-guide="dining" data-reveal style="--d:.24s">
+          <span class="g9-thumb"><img src="assets/guides/dining-hutiu-shop.jpg" alt="호치민 맛집 — 34 Cô Bắc 후띠우 남방 노점, 밤에도 만석인 은색 테이블과 빨간 의자" loading="lazy" width="1200" height="900"><span class="g9-no">07</span><span class="g9-tag">DINING</span><span class="g9-real">실사</span></span>
           <span class="g9-body">
             <strong class="g9-title">호치민 맛집</strong>
-            <span class="g9-desc">첫날은 걸어갈 거리, 저녁은 예약. 피자 4P's 벤탄 포함.</span>
-            <span class="g9-facts"><em>예약 필수</em><em>현지·한식·양식</em><em>벤탄 동선</em></span>
+            <span class="g9-desc">24시 후띠우부터 피자 4P's·분짜·반미·4군 해산물까지, 실사 8컷과 함께.</span>
+            <span class="g9-facts"><em>실사 8컷</em><em>24시간 해장</em><em>1군·4군</em></span>
             <span class="g9-more">가이드 열기 <svg class="ic"><use href="#i-arrow-up-right"></use></svg></span>
           </span>
         </button>
@@ -934,6 +942,26 @@
         </button>
       </div>
 
+      <div class="g9-live" data-reveal>
+        <div class="g9-live-head">
+          <span class="g9-live-tag">REAL SHOT</span>
+          <strong>이실장이 직접 찍은 로컬 맛집</strong>
+          <span>사진을 누르면 맛집 가이드가 열립니다 — 실사 8컷</span>
+        </div>
+        <button class="g9-live-item" type="button" data-guide="dining">
+          <img src="assets/guides/dining-hutiu-shop.jpg" alt="34 Cô Bắc 후띠우 남방 노점 외관" loading="lazy" width="1200" height="900">
+          <span class="g9-live-cap"><b>후띠우 남방 · 24시간</b><em>34 Cô Bắc · 오딧세이 도보 9분</em></span>
+        </button>
+        <button class="g9-live-item" type="button" data-guide="dining">
+          <img src="assets/guides/dining-hanam.jpg" alt="120 Bis Trần Hưng Đạo HANAM BBQ 외관" loading="lazy" width="1200" height="900">
+          <span class="g9-live-cap"><b>하남돼지집 한식 고깃집</b><em>120 Bis Trần Hưng Đạo · 차 3분</em></span>
+        </button>
+        <button class="g9-live-item" type="button" data-guide="dining">
+          <img src="assets/guides/dining-ocloan-shop.jpg" alt="4군 129 Vĩnh Khánh Ốc Loan 해산물 노점" loading="lazy" width="1200" height="900">
+          <span class="g9-live-cap"><b>4군 빈칸 해산물 거리</b><em>Ốc Loan · 차 3~5분</em></span>
+        </button>
+      </div>
+
       <p class="g9-note" data-reveal>가격과 운영시간은 2026년 12월 2일 확인 기준입니다. 현장 사정으로 바뀔 수 있으니 예약 전에 한 번 더 확인하세요. 어느 분야든 카톡 <strong>KTVLEE</strong>로 물어보시면 그날 기준으로 다시 확인해 드립니다.</p>
     </div>
   </section>
@@ -955,6 +983,12 @@
         <div class="gd-content" id="gdContent"></div>
       </div>
     </div>
+  </div>
+
+  <!-- 가이드 실사 라이트박스 -->
+  <div class="gd-light" id="gdLight" aria-hidden="true" role="dialog" aria-label="사진 크게 보기">
+    <button class="gd-light-close" id="gdLightClose" type="button" aria-label="사진 닫기"><svg class="ic"><use href="#i-close"></use></svg></button>
+    <figure><img id="gdLightImg" src="" alt=""><figcaption id="gdLightCap"></figcaption></figure>
   </div>
 
   <!-- 가이드 원문(숨김) -->
@@ -1280,45 +1314,137 @@
       </ul>
     </div>
 
-    <div id="doc-dining" data-kicker="07 · DINING" data-title="호치민 맛집" data-img="assets/guides/dining.jpg" data-alt="호치민 맛집 화덕 피자" data-lead="점심은 다음 일정과 가까운 곳, 저녁은 예약과 분위기. 벤탄 동선에 피자 4P's를 넣어두면 실패가 적습니다.">
+    <div id="doc-dining" data-kicker="07 · DINING" data-title="호치민 맛집" data-img="assets/guides/dining-hutiu-shop.jpg" data-alt="34 Cô Bắc 후띠우 남방 노점 — 밤에도 만석인 은색 테이블과 빨간 의자" data-lead="24시간 후띠우부터 피자 4P's·분짜·반미, 4군 빈칸 해산물 거리까지. 주소와 영업시간을 확인한 곳만, 이실장이 직접 찍은 실사 8컷과 함께 정리했습니다.">
       <div class="gd-stats">
-        <div><span>피자 4P's 벤탄</span><strong>11:00~24:00</strong><em>일요일 23:00까지</em></div>
-        <div><span>예상 체류</span><strong>60~100분</strong><em>대기 별도</em></div>
-        <div><span>예약</span><strong>필수 추천</strong><em>저녁·주말</em></div>
+        <div><span>24시 해장</span><strong>35,000동~</strong><em>34 Cô Bắc · 도보 9분</em></div>
+        <div><span>4군 빈칸 거리</span><strong>차 3~5분</strong><em>해산물 · 맥주</em></div>
+        <div><span>이실장 실사</span><strong>8컷</strong><em>직접 촬영</em></div>
       </div>
-      <p class="gd-p">호치민은 쌀국수·반미·분짜 같은 현지식부터 한식·일식·중식·스테이크까지 폭이 넓습니다. 문제는 맛이 아니라 <strong>동선</strong>입니다. 지도에서 가까워 보여도 퇴근 시간엔 20분이 40분이 됩니다. 점심은 다음 목적지 방향으로, 저녁은 숙소나 밤 일정과 가까운 곳으로 잡으세요.</p>
-      <h3 class="gd-h3">확인된 한 곳 — 피자 4P's 벤탄</h3>
+      <p class="gd-p">호치민은 쌀국수·반미·분짜 같은 현지식부터 한식·일식·중식·스테이크까지 폭이 넓습니다. 문제는 맛이 아니라 <strong>동선</strong>입니다. 지도에서 가까워 보여도 퇴근 시간엔 20분이 40분이 됩니다. 점심은 다음 목적지 방향으로, 저녁은 숙소나 밤 일정과 가까운 곳으로 잡으세요. 아래는 <strong>1군 안에서 걸어가거나 차로 5분</strong> 안에 끝나는 곳, 그리고 다리 하나만 건너면 4군 해산물 골목입니다.</p>
+
+      <h3 class="gd-h3">이실장이 직접 찍은 실사 8컷</h3>
+      <p class="gd-cap">아래 사진은 모두 이실장이 매장에서 직접 찍은 사진입니다. 생성 이미지가 아니고, 사진을 누르면 크게 볼 수 있습니다.</p>
+      <div class="gd-gallery" data-gallery>
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-hutiu-shop.jpg" data-cap="실사 · 34 Cô Bắc 후띠우 남방, 밤에도 자리가 없습니다">
+          <img src="assets/guides/dining-hutiu-shop.jpg" alt="밤의 후띠우 남방 노점 — THÀNH ĐẠT 간판과 은색 테이블, 빨간 의자" loading="lazy" width="1200" height="900">
+          <figcaption><span class="gg-badge">실사</span>후띠우 남방 · 34 Cô Bắc 노점</figcaption>
+        </figure>
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-hutiu-bowl.jpg" data-cap="실사 · 후띠우 남방 — 물국수(후띠우 느억)와 비빔(후띠우 코)">
+          <img src="assets/guides/dining-hutiu-bowl.jpg" alt="후띠우 남방 상차림 — 물국수와 비빔 후띠우, 반미와 고추" loading="lazy" width="1200" height="900">
+          <figcaption><span class="gg-badge">실사</span>물국수(느억)와 비빔(코) 한 상</figcaption>
+        </figure>
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-hanam.jpg" data-cap="실사 · HANAM BBQ, 120 Bis Trần Hưng Đạo">
+          <img src="assets/guides/dining-hanam.jpg" alt="HANAM BBQ 외관 — 120 Bis Trần Hưng Đạo 간판" loading="lazy" width="1200" height="900">
+          <figcaption><span class="gg-badge">실사</span>하남돼지집 · 120 Bis Trần Hưng Đạo</figcaption>
+        </figure>
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-shop.jpg" data-cap="실사 · Ốc Loan, 129 Vĩnh Khánh — 4군 빈칸 해산물 거리">
+          <img src="assets/guides/dining-ocloan-shop.jpg" alt="Ốc Loan 노점 — 129 Vĩnh Khánh 간판과 주황 의자 테이블" loading="lazy" width="1200" height="900">
+          <figcaption><span class="gg-badge">실사</span>Ốc Loan · 4군 빈칸 거리</figcaption>
+        </figure>
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-scallop.jpg" data-cap="실사 · 치즈 가리비 구이와 버터 옥수수 소라">
+          <img src="assets/guides/dining-ocloan-scallop.jpg" alt="치즈 가리비 구이와 버터 옥수수 소라, 반미" loading="lazy" width="1200" height="900">
+          <figcaption><span class="gg-badge">실사</span>치즈 가리비 구이 · 버터 옥수수 소라</figcaption>
+        </figure>
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-corn.jpg" data-cap="실사 · 버터 옥수수 소라와 반미, 옆은 오징어 볶음">
+          <img src="assets/guides/dining-ocloan-corn.jpg" alt="버터 옥수수 소라와 반미, 오징어 볶음 상차림" loading="lazy" width="1200" height="900">
+          <figcaption><span class="gg-badge">실사</span>버터 옥수수 소라 + 반미</figcaption>
+        </figure>
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-veg.jpg" data-cap="실사 · 야채볶음, 가리비 구이와 함께 나옵니다">
+          <img src="assets/guides/dining-ocloan-veg.jpg" alt="브로콜리와 콜리플라워 야채볶음 접시" loading="lazy" width="1200" height="900">
+          <figcaption><span class="gg-badge">실사</span>야채볶음 · 가리비 곁들임</figcaption>
+        </figure>
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-squid.jpg" data-cap="실사 · 주꾸미·오징어 구이와 볶음밥">
+          <img src="assets/guides/dining-ocloan-squid.jpg" alt="주꾸미와 오징어 구이, 볶음밥" loading="lazy" width="900" height="1200">
+          <figcaption><span class="gg-badge">실사</span>주꾸미·오징어 구이 + 볶음밥</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="gd-h3">오딧세이에서 걸어서 9분 — 새벽 해장</h3>
+      <ul class="gd-spots">
+        <li class="gs-star">
+          <div class="gs-top"><strong>Hủ Tíu Nam Vang Thành Đạt <em class="gs-ko">탄닷 후띠우 남방</em></strong><span class="gs-price">35,000~50,000동</span></div>
+          <p class="gs-meta"><strong>34 Cô Bắc, P. Cầu Ông Lãnh, Q1</strong> · 24시간(05:30~다음날 04:30) · 오딧세이 도보 9분(600m) · 차 2분</p>
+          <p class="gs-tip">남방식 후띠우 한 가지만 하는 집입니다. <strong>물국수(후띠우 느억)</strong>와 <strong>비빔(후띠우 코)</strong> 둘 중에 고르면 되고, 새벽 퇴근 뒤 속을 풀 때 가는 곳입니다. 은색 테이블에 앉아 35,000동짜리 한 그릇, 새벽에는 만석이라 4인 이상이면 포장이 빠릅니다. 오딧세이(13 Yersin)에서 걸어서 9분이라 술자리 끝나고 차를 부르지 않아도 됩니다.</p>
+          <p class="gs-chips"><span>실사 2컷</span><span>24시간</span><span>도보 9분</span></p>
+        </li>
+        <li>
+          <div class="gs-top"><strong>HANAM BBQ <em class="gs-ko">하남돼지집 호치민</em></strong><span class="gs-price">세트 100만동대</span></div>
+          <p class="gs-meta"><strong>120 Bis Trần Hưng Đạo, P. Phạm Ngũ Lão, Q1</strong> · 점심·저녁 두 타임 운영(표기마다 달라 방문 전 확인) · 오딧세이 도보 14분(1km) · 차 3분</p>
+          <p class="gs-tip">한국 하남돼지집 그대로입니다. 삼겹살·목살을 직원이 구워 주고, 찌개·냉면·소주까지 한자리에서 끝납니다. <strong>오딧세이 가기 전 저녁을 든든하게</strong> 먹거나, 여행 중 한국 음식이 급할 때 쓰는 카드입니다. 단품 33만동대, 세트 100만동대라 3~4인부터 세트가 유리합니다.</p>
+          <p class="gs-chips"><span>실사 1컷</span><span>한식 고깃집</span><span>차 3분</span></p>
+        </li>
+      </ul>
+
+      <h3 class="gd-h3">1군 대표 — 첫날 점심·저녁</h3>
       <ul class="gd-spots">
         <li>
           <div class="gs-top"><strong>Pizza 4P’s Bến Thành</strong><span class="gs-price">메뉴별 상이</span></div>
-          <p class="gs-meta">8 Thủ Khoa Huân, P. Bến Thành, Q1 · 월~토 11:00~24:00(라스트오더 23:30) · 일 11:00~23:00(라스트오더 22:30)</p>
+          <p class="gs-meta"><strong>8 Thủ Khoa Huân, P. Bến Thành, Q1</strong> · 월~토 11:00~24:00(라스트오더 23:30) · 일 11:00~23:00(라스트오더 22:30)</p>
           <p class="gs-tip">화덕 피자와 부라타 등 치즈 요리가 중심이고, 파스타·샐러드·디저트를 곁들여 여러 명이 나눠 먹기 좋습니다. 반반 구성이 가능한지, 알레르기 재료가 있는지는 주문 전에 확인하세요. 공식 지점 페이지의 예약 또는 예약전화로 자리를 잡고, 예약 시 <strong>Bến Thành 지점</strong>인지 다시 확인해야 합니다. 체류는 60~100분 정도.</p>
         </li>
+        <li>
+          <div class="gs-top"><strong>Phở Hòa Pasteur</strong><span class="gs-price">75,000~105,000동</span></div>
+          <p class="gs-meta"><strong>260C Pasteur, P. 8, Q3</strong> · 05:30~22:30 · 1군에서 차 5분</p>
+          <p class="gs-tip">1968년부터 같은 자리, 미쉐린 빕구르망에 오른 쌀국수집입니다. 남부식으로 국물이 진하고 지오·사책 같은 고명이 두툼합니다. 아침 일찍 열어서 <strong>출국일 아침</strong>에 가장 안전한 선택이고, 값은 만만치 않지만 실패가 적습니다.</p>
+        </li>
+        <li>
+          <div class="gs-top"><strong>Phở 2000</strong><span class="gs-price">99,000 / 129,000동</span></div>
+          <p class="gs-meta"><strong>1–3 Phan Chu Trinh(210 Lê Thánh Tôn 모퉁이), P. Bến Thành, Q1</strong> · 07:00~20:00</p>
+          <p class="gs-tip">클린턴 전 미국 대통령이 들렀던 집으로 알려진 관광 코스입니다. 값은 관광지 값이지만 자리·에어컨·위생이 확실해서 <strong>부모님·손님 모시는 점심</strong>에 편합니다. 보통 99,000동, 대 129,000동.</p>
+        </li>
+        <li>
+          <div class="gs-top"><strong>Bún Chả 145</strong><span class="gs-price">70,000~120,000동</span></div>
+          <p class="gs-meta"><strong>145 Bùi Viện, P. Phạm Ngũ Lão, Q1</strong> · 10:30~21:30(일요일은 더 일찍 닫는다는 표기도 있음)</p>
+          <p class="gs-tip">하노이식 분짜입니다. 숯불 돼지고기와 새콤한 느억짬, 산미 있는 파파야 절임까지 제대로 나옵니다. 부이비엔 거리 안이라 밤에는 시끄럽고, 19~21시를 피하면 대기가 짧습니다.</p>
+        </li>
+        <li>
+          <div class="gs-top"><strong>Bánh Mì Huỳnh Hoa</strong><span class="gs-price">큰 것 78,000동 내외</span></div>
+          <p class="gs-meta"><strong>26 Lê Thị Riêng(26·30·32 연속), P. Bến Thành, Q1</strong> · 06:00~22:00 · 포장 전문, 자리 없음</p>
+          <p class="gs-tip">호치민에서 가장 유명한 반미집입니다. 한 개가 두 명분이라 <strong>반으로 나눠 드세요</strong>. 주문 창구와 수령 창구가 따로라 줄을 잘못 서기 쉽고, 18~20시가 가장 붐빕니다. 아침이나 밤 늦게 가면 금방 삽니다.</p>
+        </li>
+        <li>
+          <div class="gs-top"><strong>Nhà hàng Ngon <em class="gs-ko">냐항응온 160 Pasteur</em></strong><span class="gs-price">메뉴별 상이</span></div>
+          <p class="gs-meta"><strong>160 Pasteur, P. Bến Nghé, Q1</strong> · 07:00~22:30 · 프렌치 저택 정원</p>
+          <p class="gs-tip">베트남 3지방 길거리 음식을 한 건물에 모아 놓은 곳입니다. 반쎄오·분짜·반미·해산물까지 한자리에서 맛보게 해 주고 싶을 때, <strong>접대·단체 첫 끼</strong>로 무난합니다. 예약하고 가면 대기 없이 들어갑니다.</p>
+        </li>
       </ul>
-      <h3 class="gd-h3">무엇을 먹을지부터 정하면 빨라집니다</h3>
-      <ul class="gd-list">
-        <li><strong>현지식</strong> — 쌀국수·반미·분짜·해산물. 같은 메뉴라도 집마다 맛과 가격이 다릅니다.</li>
-        <li><strong>한식</strong> — 고기구이·찌개·국밥·해장. 장기 체류나 출장 중에 필요해집니다.</li>
-        <li><strong>일식·중식·스테이크</strong> — 비즈니스 저녁. 좌석 형태와 단체 예약 가능 여부를 먼저 확인하세요.</li>
-        <li><strong>야경</strong> — 랜드마크 81 스카이뷰(720A Điện Biên Phủ, 10:00~22:00)는 식사와 별개로 전망만 보고 내려오는 코스로 넣기 좋습니다.</li>
+
+      <h3 class="gd-h3">다리 하나 건너 4군 — 빈칸 해산물 거리</h3>
+      <ul class="gd-spots">
+        <li class="gs-star">
+          <div class="gs-top"><strong>Ốc Loan <em class="gs-ko">옥 로안</em></strong><span class="gs-price">메뉴별 상이</span></div>
+          <p class="gs-meta"><strong>129 Vĩnh Khánh, P. 8, Q4</strong> · 저녁~자정 무렵(업체 표기마다 차이 — 14:00~24:00 / 15:00~22:00) · 오딧세이에서 차 3~5분(1.3km)</p>
+          <p class="gs-tip">4군 <strong>빈칸 거리(Phố ốc Vĩnh Khánh)</strong>의 해산물 골목입니다. 노상 주황 의자에 앉아 가리비 치즈구이·버터 옥수수 소라·주꾸미 구이에 맥주 한 잔. 오딧세이 1군에서 다리 하나만 건너면 5분이라, <strong>술자리 전에 시원하게 깔고 가는 코스</strong>로 씁니다. 노점이라 값이 착하고, 대신 자리·위생은 눈으로 보고 고르세요.</p>
+          <p class="gs-chips"><span>실사 5컷</span><span>해산물 · 맥주</span><span>차 3~5분</span></p>
+        </li>
+        <li>
+          <div class="gs-top"><strong>Ốc Đào <em class="gs-ko">옥 다오</em></strong><span class="gs-price">메뉴별 상이</span></div>
+          <p class="gs-meta"><strong>212B/D48 Nguyễn Trãi, P. Nguyễn Cư Trinh, Q1</strong> · 11:00~22:15(미쉐린 선정)</p>
+          <p class="gs-tip">달팽이·조개·게를 제대로 하는 집입니다. ốc hương(바빌론 달팽이)과 가리비·굴 구이가 대표 메뉴고, 현지인 회식이 많아 금·토 저녁엔 30~45분 기다립니다. 18시 전에 들어가면 대기가 짧습니다.</p>
+        </li>
       </ul>
-      <p class="gd-p"><strong>벤탄 반나절 동선</strong> — 피자 4P's 벤탄 → 벤탄시장 → 호치민시 미술관 → 통일궁 → 타카시마야. 네 곳이 도보권이라 차를 한 번만 타면 됩니다. 다만 미술관 17시, 통일궁 18시 마감이라 순서를 바꿀 땐 마감시간부터 확인하세요.</p>
+
+      <h3 class="gd-h3">동선은 이렇게 잡습니다</h3>
+      <p class="gd-p"><strong>벤탄 반나절</strong> — 피자 4P's 벤탄 → 벤탄시장 → 호치민시 미술관 → 통일궁 → 타카시마야. 네 곳이 도보권이라 차를 한 번만 타면 됩니다. 미술관 17시, 통일궁 18시 마감이라 순서를 바꿀 땐 마감시간부터 확인하세요.</p>
+      <p class="gd-p"><strong>오딧세이 앞뒤</strong> — 저녁은 하남돼지집에서 고기, 1차 끝나고 새벽에는 34 Cô Bắc 후띠우로 해장. 4군 쪽이면 Ốc Loan에서 해산물에 맥주 한 잔 하고 다리 건너 5분. 세 코스 모두 13 Yersin 기준으로 차 3분 안쪽입니다.</p>
+
       <h3 class="gd-h3">주문 전 확인</h3>
       <ul class="gd-list">
         <li>알레르기·못 먹는 재료를 직원에게 직접 말하기</li>
         <li>세금·서비스 요금이 별도인지</li>
-        <li>카드 결제 가능 여부</li>
+        <li>카드 결제 가능 여부 — 노점은 현금만인 곳이 많습니다</li>
         <li>단체일 때 한 테이블에 앉을 수 있는지</li>
         <li>도착일·출국일엔 예상 시간보다 30분 여유</li>
       </ul>
       <div class="gd-quote">
-        <p>“첫날 저녁은 숙소에서 걸어갈 거리로 잡으세요. 피자 4P's는 예약 없이 가면 30분은 기다립니다. 식사 뒤 오딧세이까지 차로 10분 거리니, 20시 예약이면 19시 30분엔 식당에 들어가 있어야 합니다.”</p>
+        <p>“손님 보내고 새벽에 혼자 밥 먹으러 가는 곳이 34 Cô Bắc입니다. 35,000동짜리 후띠우 한 그릇에 국물 두 숟갈이면 하루가 정리됩니다. 4군 빈칸 거리는 손님 모시고 가는 곳이 아니라, 제가 쉬는 날 가는 곳이에요. 둘 다 화려하지는 않지만 맛으로는 안 속습니다.”</p>
         <span>— 사이공 이실장</span>
       </div>
       <h3 class="gd-h3">주의</h3>
       <ul class="gd-warn">
         <li>유명 식당은 저녁·주말에 자리가 없습니다. 예약하거나 시간을 비켜 잡으세요.</li>
         <li>오래된 블로그의 메뉴 가격은 지금과 다릅니다. 주문 전에 메뉴판을 보세요.</li>
+        <li>노점·해산물 골목은 영업시간 표기가 매체마다 다릅니다. 늦은 밤에 갈 땐 문 여부를 먼저 확인하세요.</li>
         <li>거리 음식은 위생 상태를 눈으로 확인하고, 얼음·생채소가 걱정되면 조리된 메뉴 위주로.</li>
       </ul>
     </div>
@@ -2061,6 +2187,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=20261202"></script>
+<script src="script.js?v=20261203"></script>
 </body>
 </html>

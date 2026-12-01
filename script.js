@@ -389,10 +389,47 @@
 
   function closeGuide() {
     if (!modal.classList.contains('is-open')) return;
+    closeLight();
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  /* ---- 실사 갤러리 라이트박스 ---- */
+  var light = document.getElementById('gdLight');
+  var lightImg = document.getElementById('gdLightImg');
+  var lightCap = document.getElementById('gdLightCap');
+  var lightClose = document.getElementById('gdLightClose');
+  var lightFocus = null;
+
+  function openLight(fig) {
+    if (!light || !lightImg) return;
+    var src = fig.getAttribute('data-full');
+    var img = fig.querySelector('img');
+    if (!src) return;
+    lightFocus = document.activeElement;
+    lightImg.src = src;
+    lightImg.alt = img ? img.alt : '';
+    lightCap.textContent = fig.getAttribute('data-cap') || (img ? img.alt : '');
+    light.classList.add('is-open');
+    light.setAttribute('aria-hidden', 'false');
+    if (lightClose) lightClose.focus({ preventScroll: true });
+  }
+
+  function closeLight() {
+    if (!light || !light.classList.contains('is-open')) return;
+    light.classList.remove('is-open');
+    light.setAttribute('aria-hidden', 'true');
+    lightImg.removeAttribute('src');
+    if (lightFocus && lightFocus.focus) lightFocus.focus({ preventScroll: true });
+  }
+
+  if (lightClose) lightClose.addEventListener('click', closeLight);
+  if (light) {
+    light.addEventListener('click', function (e) {
+      if (e.target === light || e.target.classList.contains('ic')) closeLight();
+    });
   }
 
   document.querySelectorAll('[data-guide]').forEach(function (card) {
@@ -409,6 +446,18 @@
     if (e.target && e.target.closest && e.target.closest('[data-gd-contact]')) closeGuide();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) closeGuide();
+    if (e.key !== 'Escape') return;
+    if (light && light.classList.contains('is-open')) { closeLight(); return; }
+    if (modal.classList.contains('is-open')) closeGuide();
+  });
+
+  content.addEventListener('click', function (e) {
+    var fig = e.target.closest && e.target.closest('.gg');
+    if (fig) { e.preventDefault(); openLight(fig); }
+  });
+  content.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var fig = e.target.closest && e.target.closest('.gg');
+    if (fig) { e.preventDefault(); openLight(fig); }
   });
 })();
