@@ -1145,7 +1145,7 @@ a.c-value:hover{color:var(--gold-2)}
 .gd-hero img{width:100%;height:100%;object-fit:cover}
 .gd-hero::after{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(8,7,10,.1) 0%,rgba(8,7,10,.45) 55%,rgba(10,8,13,.97) 100%);
+  background:linear-gradient(180deg,rgba(8,7,10,.1) 0%,rgba(8,7,10,.42) 42%,rgba(10,8,13,.88) 78%,rgba(10,8,13,.98) 100%);
 }
 .gd-hero-ov{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 28px 16px}
 .gd-kicker{margin:0 0 6px;font-family:var(--display);font-size:10.5px;letter-spacing:.3em;color:var(--gold)}
