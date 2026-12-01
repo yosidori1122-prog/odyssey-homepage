@@ -345,3 +345,70 @@
     });
   });
 })();
+
+/* ============================================================
+   호치민 토탈 가이드 9 — 카드 → 상세 모달
+   ============================================================ */
+(function () {
+  var modal = document.getElementById('guideModal');
+  if (!modal) return;
+  var shell = modal.querySelector('.gd-shell');
+  var scroll = document.getElementById('gdScroll');
+  var img = document.getElementById('gdImg');
+  var kicker = document.getElementById('gdKicker');
+  var title = document.getElementById('gdTitle');
+  var lead = document.getElementById('gdLead');
+  var content = document.getElementById('gdContent');
+  var closeBtn = document.getElementById('gdClose');
+  var lastFocus = null;
+
+  var CTA =
+    '<div class="gd-cta">' +
+      '<a class="btn btn-gold" href="#contact" data-gd-contact>카톡 KTVLEE로 문의</a>' +
+      '<a class="btn btn-line" href="https://t.me/KTVLEE" target="_blank" rel="noopener">텔레그램 @KTVLEE</a>' +
+      '<a class="btn btn-ghost" href="tel:+84931055185">베트남 093 105 5185</a>' +
+    '</div>' +
+    '<p class="gd-note">표기 가격과 운영시간은 2026년 12월 2일 확인 기준입니다. 현장 사정으로 바뀔 수 있으니 예약 전에 카톡 KTVLEE로 그날 기준을 확인해 드립니다.</p>';
+
+  function openGuide(key) {
+    var doc = document.getElementById('doc-' + key);
+    if (!doc) return;
+    lastFocus = document.activeElement;
+    img.src = doc.getAttribute('data-img') || '';
+    img.alt = doc.getAttribute('data-alt') || '';
+    kicker.textContent = doc.getAttribute('data-kicker') || '';
+    title.textContent = doc.getAttribute('data-title') || '';
+    lead.textContent = doc.getAttribute('data-lead') || '';
+    content.innerHTML = doc.innerHTML + CTA;
+    scroll.scrollTop = 0;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  function closeGuide() {
+    if (!modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll('[data-guide]').forEach(function (card) {
+    card.addEventListener('click', function () {
+      openGuide(card.getAttribute('data-guide'));
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeGuide);
+  modal.querySelectorAll('[data-guide-close]').forEach(function (el) {
+    el.addEventListener('click', closeGuide);
+  });
+  modal.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('[data-gd-contact]')) closeGuide();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) closeGuide();
+  });
+})();
