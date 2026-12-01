@@ -916,6 +916,7 @@ a.c-value:hover{color:var(--gold-2)}
 .price-more-txt{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;min-width:0}
 .price-more-txt strong{font-family:var(--serif);font-size:17px;color:var(--gold-2);white-space:nowrap}
 .price-more-txt span{font-size:13.3px;color:var(--text-2);line-height:1.7}
+.price-more-txt b{color:var(--gold-2);font-weight:600}
 
 .price-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;position:relative;z-index:2}
 .pnote{padding:20px 22px;border-radius:var(--r-md);border:1px solid var(--line-soft);background:rgba(20,17,26,.62)}
