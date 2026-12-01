@@ -976,3 +976,11 @@ a.c-value:hover{color:var(--gold-2)}
 
 /* hero facts — two per line */
 .hero-facts{max-width:540px}
+
+/* why odyssey — two core strengths */
+.facts.duo{grid-template-columns:repeat(2,1fr)}
+.facts.duo .fact h3{font-size:16.5px;line-height:1.45}
+.facts.duo .fact p{font-size:13.4px}
+@media (max-width:760px){
+  .facts.duo{grid-template-columns:1fr}
+}
