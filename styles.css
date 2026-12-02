@@ -2205,6 +2205,13 @@ h1,h2,h3,h4{font-family:var(--head);letter-spacing:-.012em}
   .hc-sub{font-size:11.5px}
   .nav a{font-size:14px}
 }
+@media (max-width:520px){
+  .stats-in{grid-template-columns:1fr;gap:10px}
+  .stat strong{font-size:20px}
+  .faq-cta .btn{padding:0 10px;font-size:12.5px;height:44px}
+  .price-cta .btn{padding:0 10px;font-size:12.5px}
+  .reserve-note-cta .btn{padding:0 10px;font-size:12.5px}
+}
 
 /* ---------- A안 마감: 가독성 · 정렬 ---------- */
 .hero-lead{text-shadow:0 1px 16px rgba(0,0,0,.55)}
