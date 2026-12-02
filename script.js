@@ -259,15 +259,15 @@
     if (!isMobile) return;
     try { window.location.href = kakaoHref(); } catch (err) { /* app not installed */ }
   }
-  $$('[data-kakao]').forEach(function (el) {
-    el.addEventListener('click', function (e) {
-      e.preventDefault();
-      copyText('KTVLEE').then(function (ok) {
-        openKakaoModal();
-        if (!ok) showToast('복사가 되지 않았습니다. <b>KTVLEE</b>를 직접 입력해 주세요.');
-        /* 모바일은 모달이 그려진 뒤 카카오톡 앱을 바로 띄운다 */
-        if (isMobile) setTimeout(launchKakaoApp, 280);
-      });
+  /* 정적·동적(가이드 모달) 카톡 버튼을 한 번에 처리하는 위임 핸들러 */
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-kakao]') : null;
+    if (!el) return;
+    e.preventDefault();
+    copyText('KTVLEE').then(function (ok) {
+      openKakaoModal();
+      if (!ok) showToast('복사가 되지 않았습니다. <b>KTVLEE</b>를 직접 입력해 주세요.');
+      if (isMobile) setTimeout(launchKakaoApp, 280);
     });
   });
   if (kkModal) {
@@ -507,7 +507,7 @@
 
   var CTA =
     '<div class="gd-cta">' +
-      '<a class="btn btn-gold" href="#contact" data-gd-contact>카톡 KTVLEE로 문의</a>' +
+      '<a class="btn btn-gold" href="#contact" data-kakao data-gd-contact>카톡 KTVLEE로 문의</a>' +
       '<a class="btn btn-line" href="https://t.me/KTVLEE" target="_blank" rel="noopener">텔레그램 @KTVLEE</a>' +
       '<a class="btn btn-ghost" href="tel:+84931055185">베트남 093 105 5185</a>' +
     '</div>' +
