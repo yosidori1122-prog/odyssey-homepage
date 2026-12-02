@@ -264,7 +264,7 @@
       e.preventDefault();
       copyText('KTVLEE').then(function (ok) {
         openKakaoModal();
-        if (ok) showToast('카카오톡 ID <b>KTVLEE</b> 복사 완료');
+        if (!ok) showToast('복사가 되지 않았습니다. <b>KTVLEE</b>를 직접 입력해 주세요.');
         /* 모바일은 모달이 그려진 뒤 카카오톡 앱을 바로 띄운다 */
         if (isMobile) setTimeout(launchKakaoApp, 280);
       });
