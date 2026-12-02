@@ -73,13 +73,21 @@ p{margin:0}
   background:linear-gradient(180deg,rgba(8,7,10,.96),rgba(8,7,10,.7));
   font-size:12.5px;letter-spacing:.02em;color:var(--muted);
 }
-.topbar-in{display:flex;align-items:center;gap:14px;height:38px}
+.topbar-in{display:flex;align-items:center;gap:18px;height:38px;justify-content:space-between}
+.topbar-info{display:flex;align-items:center;gap:14px;min-width:0}
 .topbar-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .topbar-item .ic{color:var(--gold);font-size:14px}
-.topbar-sep{width:1px;height:12px;background:var(--line)}
-.topbar-tel{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--gold-2);font-weight:500;letter-spacing:.04em}
-.topbar-tel .ic{font-size:13px}
-.topbar-tel:hover{color:#fff}
+.topbar-sep{width:1px;height:12px;background:var(--line);flex:none}
+.topbar-contacts{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.tb-contact{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  font-weight:500;letter-spacing:.01em;color:var(--gold-2);transition:color .25s;
+}
+.tb-contact .ic{font-size:13px;color:var(--gold)}
+.tb-contact .tb-k{font-size:10.5px;letter-spacing:.04em;color:var(--muted);font-weight:400}
+.tb-contact b{font:inherit;font-weight:600;color:inherit}
+.tb-contact:hover{color:#fff}
+.tb-contact:hover .tb-k{color:var(--gold-2)}
 
 /* ---------- header ---------- */
 .header{
@@ -95,13 +103,12 @@ p{margin:0}
 .header-in{display:flex;align-items:center;gap:26px;height:78px}
 .brand{display:inline-flex;align-items:center;gap:12px;flex:none}
 .brand-mark{
-  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;
-  background:#0B0910;
-  box-shadow:0 0 0 1px rgba(242,226,181,.28) inset,0 10px 26px -14px rgba(217,184,106,.85);
-  transition:box-shadow .3s var(--ease),transform .3s var(--ease);
+  width:76px;height:23px;flex:none;display:block;
+  filter:drop-shadow(0 4px 12px rgba(217,184,106,.28));
+  transition:filter .3s var(--ease),transform .3s var(--ease);
 }
-.brand:hover .brand-mark{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(242,226,181,.5) inset,0 14px 30px -14px rgba(217,184,106,1)}
-.brand-mark img{display:block;width:100%;height:100%;border-radius:50%}
+.brand:hover .brand-mark{transform:translateY(-1px);filter:drop-shadow(0 6px 16px rgba(217,184,106,.55))}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15}
 .brand-txt strong{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:-.02em}
 .brand-txt small{font-family:var(--display);font-size:9.5px;letter-spacing:.24em;color:var(--gold);opacity:.85;margin-top:3px}
@@ -158,6 +165,13 @@ p{margin:0}
   background:linear-gradient(135deg,rgba(94,169,247,.28),rgba(94,169,247,.1));
   transform:translateY(-2px);box-shadow:0 16px 32px -18px rgba(94,169,247,.9);
 }
+/* 카카오·텔레그램 짝 버튼 — 높이·패딩·글자·아이콘 크기를 어디서나 동일하게 */
+.btn-kakao,.btn-tg{height:44px;padding:0 20px;font-size:14px;gap:8px;line-height:1}
+.btn-sm.btn-kakao,.btn-sm.btn-tg{height:38px;padding:0 15px;font-size:13px;gap:7px}
+.btn-lg.btn-kakao,.btn-lg.btn-tg{height:54px;padding:0 28px;font-size:15.5px;gap:8px}
+.btn-kakao .ic,.btn-tg .ic{font-size:16px;width:1em;height:1em;flex:none}
+.btn-sm.btn-kakao .ic,.btn-sm.btn-tg .ic{font-size:15px}
+.btn-lg.btn-kakao .ic,.btn-lg.btn-tg .ic{font-size:17px}
 
 /* ---------- mobile nav ---------- */
 .nav-toggle{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-soft);position:relative}
@@ -695,7 +709,7 @@ a.c-value:hover{color:var(--gold-2)}
 /* ---------- footer ---------- */
 .footer{border-top:1px solid var(--line);background:rgba(6,5,8,.9);padding:56px 0 30px;position:relative;z-index:2}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:34px}
-.footer-brand .brand-mark{width:38px;height:38px;font-size:17px;margin-bottom:14px}
+.footer-brand .brand-mark{width:70px;height:21px;margin-bottom:14px}
 .footer-brand strong{display:block;font-family:var(--serif);font-size:18px;margin-bottom:10px}
 .footer-brand p{font-size:13px;color:var(--muted);line-height:1.8}
 .footer-col{display:flex;flex-direction:column;gap:9px}
@@ -810,15 +824,29 @@ a.c-value:hover{color:var(--gold-2)}
 @media (max-width:860px){
   .header-cta .btn{display:none}
 }
+@media (max-width:1180px){
+  .topbar-time,.topbar-info .topbar-sep{display:none}
+  .topbar-in{gap:12px}
+  .topbar-contacts{gap:8px}
+  .tb-contact .tb-k{display:none}
+}
+@media (max-width:900px){
+  .topbar-in{height:auto;min-height:38px;flex-wrap:wrap;gap:5px 12px;padding:7px 0}
+  .topbar-info{flex:1 1 100%}
+  .topbar-contacts{flex:1 1 100%;margin-left:0;justify-content:flex-start}
+  .tb-contact .tb-k{display:inline}
+}
 @media (max-width:760px){
   body{font-size:15.5px}
   .wrap{width:min(100% - 32px,var(--wrap))}
-  .topbar-item:nth-child(3){display:none}
   .topbar-in{justify-content:space-between;font-size:11.5px}
+  .topbar-contacts{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;width:100%}
+  .topbar-contacts .topbar-sep{display:none}
+  .tb-contact .tb-k{display:inline;font-size:10px}
   .header-in{height:66px}
   .brand-txt strong{font-size:15.5px}
   .brand-txt small{font-size:8px;letter-spacing:.18em}
-  .brand-mark{width:38px;height:38px;font-size:17px}
+  .brand-mark{width:64px;height:19px}
   .eyebrow{font-size:9.5px;letter-spacing:.16em;gap:8px;margin-bottom:16px}
   .eyebrow .line{width:22px}
   .hero h1{font-size:clamp(32px,9vw,46px)}

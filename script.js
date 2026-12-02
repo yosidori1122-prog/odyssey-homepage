@@ -46,6 +46,17 @@
 
     var bar = $('#heroCar');
     var dotsWrap = $('#heroDots');
+    if (dotsWrap && !dotsWrap.children.length) {
+      slides.forEach(function (sl, k) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'hc-dot' + (k === 0 ? ' is-on' : '');
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', k === 0 ? 'true' : 'false');
+        b.setAttribute('aria-label', (k + 1) + '번 사진 · ' + (sl.getAttribute('data-label') || ''));
+        dotsWrap.appendChild(b);
+      });
+    }
     var labelNo = bar ? $('.hc-no', bar) : null;
     var labelTxt = bar ? $('.hc-txt', bar) : null;
     var prevBtn = $('#heroPrev');
@@ -79,7 +90,7 @@
     function start() {
       if (reduceMotion) return;
       stop();
-      timer = setInterval(function () { show(idx + 1); }, 6000);
+      timer = setInterval(function () { show(idx + 1); }, 4800);
     }
     function restart() { stop(); start(); }
 
