@@ -821,6 +821,11 @@ a.c-value:hover{color:var(--gold-2)}
   .faq-head{position:static}
   .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
 }
+@media (max-width:1024px){
+  .hero-veil{background:
+    linear-gradient(180deg,rgba(8,7,10,.93) 0%,rgba(8,7,10,.7) 40%,rgba(8,7,10,.9) 100%),
+    linear-gradient(100deg,rgba(8,7,10,.62) 0%,rgba(8,7,10,.22) 100%);}
+}
 @media (max-width:860px){
   .header-cta .btn{display:none}
 }
