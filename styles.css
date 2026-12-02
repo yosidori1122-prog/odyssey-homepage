@@ -2170,9 +2170,20 @@ h1,h2,h3,h4{font-family:var(--head);letter-spacing:-.012em}
 .vip-btn-kakao:hover,.vip-btn-tg:hover,.vip-btn-tel:hover{
   color:#FFF6DE;background:linear-gradient(180deg,rgba(217,184,106,.22),rgba(217,184,106,.09));
 }
-.contact-vip-note{font-family:var(--sans);font-size:12.5px;letter-spacing:-.004em;color:rgba(205,193,175,.72)}
-.contact-vip-note b{font-weight:700;color:#F1E4CA}
-.contact-sign{font-family:var(--head);font-size:13.5px;letter-spacing:-.005em;color:#EBD9B4}
+.contact-vip-note{
+  font-family:var(--sans);font-size:clamp(14.5px,1.7vw,17px);line-height:1.72;letter-spacing:-.008em;
+  color:#F2E9D8;font-weight:500;max-width:880px;margin:28px auto 0;padding:16px 24px;
+  border-radius:14px;border:1px solid rgba(217,184,106,.38);
+  background:linear-gradient(180deg,rgba(217,184,106,.12),rgba(14,12,18,.86));
+  box-shadow:0 12px 30px -18px rgba(217,184,106,.5);
+}
+.contact-vip-note .ic{font-size:18px;color:#F3CF7A;flex:none}
+.contact-vip-note b{font-weight:700;color:#FFE8AC}
+.contact-sign{
+  font-family:var(--head);font-size:clamp(20px,2.6vw,26px);font-weight:700;
+  letter-spacing:-.015em;color:#FFF4D6;margin:32px 0 0;opacity:1;
+  text-shadow:0 2px 18px rgba(217,184,106,.38);
+}
 .contact-addr{
   background:rgba(10,8,14,.62);border:1px solid rgba(217,184,106,.22);
   -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
