@@ -1611,8 +1611,9 @@ a.c-value:hover{color:var(--gold-2)}
 .gd-quote{margin:18px 0;padding:15px 17px;border-left:2px solid var(--gold);border-radius:0 11px 11px 0;background:rgba(217,184,106,.055)}
 .gd-quote p{margin:0;font-family:var(--serif);font-size:13.7px;line-height:1.78;color:var(--gold-2)}
 .gd-quote span{display:block;margin-top:7px;font-size:11.2px;letter-spacing:.02em;color:var(--gold)}
-.gd-cta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line-soft)}
-.gd-cta .btn{font-size:12.5px;padding:0 10px;width:100%;min-width:0;height:40px;justify-content:center}
+.gd-cta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.gd-cta .btn{font-size:13.5px;padding:0 12px;width:100%;min-width:0;height:44px;justify-content:center}
+@media (max-width:560px){.gd-cta{grid-template-columns:1fr}}
 .gd-note{margin-top:12px;font-size:11.2px;line-height:1.65;color:var(--muted)}
 
 @media (max-width:1024px){
