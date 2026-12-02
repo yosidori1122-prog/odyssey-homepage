@@ -30,13 +30,14 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/room-01-hero.webp">
+<link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261202j">
+<link rel="stylesheet" href="styles.css?v=20261202k">
 
 <script type="application/ld+json">
 {
@@ -218,43 +219,62 @@
       </div>
 
       <aside class="hero-card" data-reveal style="--d:.3s" aria-label="예약 연락처">
-        <p class="hero-card-label">RESERVATION</p>
-        <h2>예약 · 문의</h2>
-        <ul class="contact-list">
-          <li>
-            <span class="c-badge is-kr"><svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-kr"></use></svg></span>
-            <span class="c-body">
-              <span class="c-label">KOREA</span>
-              <a class="c-value" href="tel:+821095161122">010-9516-1122</a>
-            </span>
-            <button class="copy-btn" type="button" data-copy="010-9516-1122" aria-label="한국 번호 복사"><svg class="ic"><use href="#i-copy"></use></svg></button>
-          </li>
-          <li>
-            <span class="c-badge is-vn"><svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-vn"></use></svg></span>
-            <span class="c-body">
-              <span class="c-label">VIETNAM</span>
-              <a class="c-value" href="tel:+84931055185">093 105 5185</a>
-            </span>
-            <button class="copy-btn" type="button" data-copy="0931055185" aria-label="베트남 번호 복사"><svg class="ic"><use href="#i-copy"></use></svg></button>
-          </li>
-          <li>
-            <span class="c-badge is-kakao"><svg class="ic" aria-hidden="true"><use href="#i-kakao"></use></svg></span>
-            <span class="c-body">
-              <span class="c-label">KAKAO TALK</span>
-              <button class="c-value as-btn" type="button" data-kakao>KTVLEE</button>
-            </span>
-            <button class="copy-btn" type="button" data-copy="KTVLEE" aria-label="카카오톡 아이디 복사"><svg class="ic"><use href="#i-copy"></use></svg></button>
-          </li>
-          <li>
-            <span class="c-badge is-tg"><svg class="ic" aria-hidden="true"><use href="#i-telegram"></use></svg></span>
-            <span class="c-body">
-              <span class="c-label">TELEGRAM</span>
-              <a class="c-value" href="https://t.me/KTVLEE" target="_blank" rel="noopener">@KTVLEE</a>
-            </span>
-            <button class="copy-btn" type="button" data-copy="@KTVLEE" aria-label="텔레그램 아이디 복사"><svg class="ic"><use href="#i-copy"></use></svg></button>
-          </li>
+        <div class="hc-head">
+          <span class="hc-emblem" aria-hidden="true"><img src="assets/odyssey-wing-mark.png" alt="" width="76" height="23" decoding="async"></span>
+          <span class="hc-live"><i aria-hidden="true"></i>실시간 예약 중</span>
+        </div>
+
+        <p class="hero-card-label">ODYSSEY VIP CONCIERGE</p>
+        <h2 class="hc-title">이실장 <em>1:1 직통</em> 예약</h2>
+        <p class="hc-sub">도착 전 연락 한 번이면, 첫 초이스 순번부터 마지막 정산까지 이실장이 1:1로 직접 챙깁니다.</p>
+
+        <ul class="hc-merits">
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4l2.35 8.25L22.6 12l-8.25 2.35L12 22.6l-2.35-8.25L1.4 12l8.25-2.35z" fill="currentColor"/></svg><span><b>1:1 맞춤 룸</b> &amp; 초이스 순번 선점</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4l2.35 8.25L22.6 12l-8.25 2.35L12 22.6l-2.35-8.25L1.4 12l8.25-2.35z" fill="currentColor"/></svg><span>1부 <b>17:00 오픈</b> · 18:30 찍턴 가능</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4l2.35 8.25L22.6 12l-8.25 2.35L12 22.6l-2.35-8.25L1.4 12l8.25-2.35z" fill="currentColor"/></svg><span>1인 <b>460만동~</b> 투명 정찰제 주대</span></li>
         </ul>
-        <p class="hero-card-note"><svg class="ic"><use href="#i-pin"></use></svg> 13 Yersin, Bến Thành, Hồ Chí Minh</p>
+
+        <div class="hc-channels">
+          <a class="ch-card is-kakao" href="#contact" data-kakao>
+            <span class="ch-sym"><svg class="ic" aria-hidden="true"><use href="#i-kakao"></use></svg></span>
+            <span class="ch-body">
+              <span class="ch-k">KAKAO TALK</span>
+              <span class="ch-v">KTVLEE</span>
+              <span class="ch-d">가장 빠른 1:1 실시간 상담</span>
+            </span>
+            <span class="ch-mini">친구추가 &amp; 대화 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+          </a>
+
+          <a class="ch-card is-tg" href="https://t.me/KTVLEE" target="_blank" rel="noopener">
+            <span class="ch-sym"><svg class="ic" aria-hidden="true"><use href="#i-telegram"></use></svg></span>
+            <span class="ch-body">
+              <span class="ch-k">TELEGRAM</span>
+              <span class="ch-v">@KTVLEE</span>
+              <span class="ch-d">1:1 프라이빗 예약 직행</span>
+            </span>
+            <span class="ch-mini">비밀 대화 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+          </a>
+        </div>
+
+        <div class="hc-tel">
+          <p class="hc-tel-h">
+            <span class="hd"><svg class="ic" aria-hidden="true"><use href="#i-phone"></use></svg>전화 바로걸기</span>
+            <em>DIRECT LINE</em>
+          </p>
+          <div class="hc-tel-row">
+            <a href="tel:+821095161122" aria-label="한국 직통 010-9516-1122 전화걸기">
+              <svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-kr"></use></svg>
+              <span><b>010-9516-1122</b><small>한국 직통</small></span>
+            </a>
+            <a href="tel:+84931055185" aria-label="베트남 현지 직통 093 105 5185 전화걸기">
+              <svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-vn"></use></svg>
+              <span><b>093 105 5185</b><small>현지 직통</small></span>
+            </a>
+          </div>
+        </div>
+
+        <p class="hc-trust">가게 입장 전에 먼저 남겨주신 연락이<br>이실장 전담 케어의 시작입니다.</p>
+        <p class="hero-card-note"><svg class="ic" aria-hidden="true"><use href="#i-pin"></use></svg> 13 Yersin, Bến Thành · 17:00 – 02:00</p>
       </aside>
     </div>
 
@@ -2171,10 +2191,11 @@
   <!-- ================= CONTACT ================= -->
   <section class="section contact" id="contact">
     <div class="contact-bg" aria-hidden="true"><img src="assets/room-01.webp" alt=""></div>
+    <div class="contact-spot" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap contact-in">
       <p class="eyebrow center" data-reveal><span class="line"></span>RESERVATION<span class="line"></span></p>
       <h2 class="contact-title" data-reveal style="--d:.05s">예약은,<br><em>이실장에게 직접</em></h2>
-      <p class="contact-lead" data-reveal style="--d:.1s">예약·문의는 언제든, 하루 전이나 17시 전 연락이면 더 여유. 1인 460만동부터, 항목까지 정찰제로 미리 안내합니다. 인원과 시간만 알려주시면 그날 출근 상황과 예약 흐름까지 확인해서 방과 순번을 챙겨 둡니다. 편하게 연락 주세요. 가게에 들어가기 전에 먼저 연락 주시는 것만 잊지 마세요 — 그 한 번의 연락이 제가 입구부터 정산까지 직접 챙기는 길입니다.</p>
+      <p class="contact-lead" data-reveal style="--d:.1s">예약·문의는 언제든, 하루 전이나 17시 전 연락이면 더 여유. 인원과 시간만 알려주시면 그날 출근 상황과 예약 흐름까지 확인해서 방과 순번을 미리 잡아 둡니다. 1인 460만동부터 항목까지 정찰제 — 가게에 들어가기 전에 먼저 연락 주시면, 입구부터 정산까지 이실장이 직접 챙깁니다.</p>
 
       <div class="contact-vip-grid" data-reveal style="--d:.16s">
         <article class="vip-card is-kakao">
@@ -2224,7 +2245,7 @@
         <span>친구 추가 한 번이면 <b>입장 전 명단 등록</b> · <b>1:1 방·순번 배정</b> · <b>투명한 정산</b>까지, 이실장이 끝까지 직접 챙깁니다.</span>
       </p>
 
-      <p class="contact-sign" data-reveal style="--d:.18s">작은 문의 하나에도 신용과 친절로 보답하겠습니다.</p>
+      <p class="contact-sign" data-reveal style="--d:.18s">문의 하나하나, 이실장이 직접 받아 끝까지 챙깁니다.</p>
 
       <div class="contact-addr" data-reveal style="--d:.22s">
         <svg class="ic"><use href="#i-pin"></use></svg>

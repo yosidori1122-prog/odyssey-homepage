@@ -1600,3 +1600,545 @@ a.c-value:hover{color:var(--gold-2)}
   .gd-light{padding:10px}
   .gd-light img{max-height:78vh;border-radius:8px}
 }
+
+
+/* ============================================================
+   A안 확정 — 로얄 골드 & 블랙 · 딥 스모크 글래스 컨시어지 데스크 · 마루부리
+   (concepts/concept-a.css + concept-a-refined.css 를 그대로 이식)
+   ============================================================ */
+
+/* =====================================================================
+   CONCEPT A — ROYAL GOLD VIP LOUNGE
+   샴페인 골드 & 블랙 크리스탈 · 메탈릭 이중 프레임 · 컨시어지 무드
+   ===================================================================== */
+
+:root{
+  --gold:#E4C181;
+  --gold-2:#FBEFD0;
+  --gold-3:#C09A45;
+  --gold-deep:#7A5A1C;
+  --line:rgba(228,193,129,.24);
+  --text:#F3EAE0;
+  --text-2:#D9CFBE;
+  --muted:#A99A80;
+}
+
+body{background:#070509}
+body::before{
+  background:
+    radial-gradient(1100px 640px at 14% -10%,rgba(255,205,120,.20),transparent 66%),
+    radial-gradient(900px 600px at 92% 2%,rgba(255,226,164,.18),transparent 68%),
+    radial-gradient(1000px 760px at 50% 108%,rgba(190,140,52,.16),transparent 72%),
+    linear-gradient(180deg,#0A0710 0%,#070509 46%,#0B0713 100%);
+}
+
+/* ---------- header chrome ---------- */
+.topbar{background:linear-gradient(180deg,rgba(14,10,7,.96),rgba(9,7,10,.72))}
+.header.is-stuck{background:rgba(10,8,6,.8);border-bottom-color:rgba(228,193,129,.26)}
+.brand-mark{filter:drop-shadow(0 4px 14px rgba(255,205,120,.4))}
+
+/* ---------- hero ---------- */
+.hero-bg img{filter:saturate(1.18) contrast(1.05) brightness(.96) sepia(.36) hue-rotate(-24deg)}
+.hero-slide img{filter:saturate(1.2) contrast(1.07) brightness(1) sepia(.32) hue-rotate(-22deg)}
+.hero-veil{
+  background:
+    linear-gradient(100deg,rgba(7,5,9,.95) 0%,rgba(7,5,9,.74) 30%,rgba(7,5,9,.10) 58%,rgba(7,5,9,.28) 100%),
+    linear-gradient(180deg,rgba(7,5,9,.82) 0%,rgba(7,5,9,0) 24%,rgba(7,5,9,0) 60%,rgba(7,5,9,.92) 100%);
+}
+.hero-veil::after{
+  background:
+    radial-gradient(760px 520px at 80% 26%,rgba(255,206,120,.42),transparent 66%),
+    radial-gradient(460px 340px at 90% 66%,rgba(255,186,84,.24),transparent 72%),
+    radial-gradient(560px 400px at 18% 42%,rgba(255,196,104,.14),transparent 70%);
+  animation:auraBreath 10s ease-in-out infinite;
+}
+@keyframes auraBreath{0%,100%{opacity:.86}50%{opacity:1}}
+/* 샴페인 빛 스윕 */
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(112deg,transparent 38%,rgba(255,236,190,.08) 48%,rgba(255,246,216,.04) 52%,transparent 62%);
+  mix-blend-mode:screen;
+}
+.eyebrow{color:#E9CB92}
+.hero h1{text-shadow:0 26px 70px rgba(0,0,0,.72)}
+.hero h1 em{
+  background:linear-gradient(100deg,#C9A24E 0%,#F0D8A4 13%,#FFF9E6 25%,#EBCB89 37%,#DEB973 50%,#FBEFD2 64%,#DDB972 78%,#FFF3D2 90%,#C9A24E 100%);
+  background-size:230% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:goldShimmer 11s linear infinite;
+  filter:drop-shadow(0 4px 22px rgba(255,203,118,.30));
+}
+@keyframes goldShimmer{0%{background-position:0% 50%}100%{background-position:230% 50%}}
+.hero-lead{color:#DCD0BC}
+.hero-facts li{background:rgba(24,18,11,.62);border-color:rgba(228,193,129,.26);color:#DACDBA}
+.hero-facts .ic{color:#E4C181}
+
+/* ---------- hero card · 로얄 골드 컨시어지 ---------- */
+@media (min-width:1181px){.hero-in{grid-template-columns:minmax(0,1fr) 386px;gap:54px}}
+.hero-card{
+  position:relative;padding:20px 20px 18px;border-radius:20px;
+  border:1px solid rgba(248,226,176,.50);
+  background:
+    radial-gradient(120% 82% at 50% -14%,rgba(255,222,152,.20),transparent 62%),
+    linear-gradient(158deg,rgba(46,36,22,.90) 0%,rgba(20,15,12,.95) 46%,rgba(9,7,10,.97) 100%);
+  box-shadow:
+    0 0 0 1px rgba(122,90,28,.75),
+    0 0 0 5px rgba(8,6,9,.92),
+    0 0 0 6px rgba(228,193,129,.30),
+    0 34px 80px -34px rgba(0,0,0,1),
+    inset 0 1px 0 rgba(255,244,214,.30);
+  backdrop-filter:blur(16px) saturate(120%);
+}
+/* 이중 프레임 — 안쪽 헤어라인 */
+.hero-card::before{
+  content:"";position:absolute;inset:7px;border-radius:14px;pointer-events:none;
+  padding:0;border:1px solid rgba(228,193,129,.22);
+  background:linear-gradient(180deg,rgba(255,238,196,.07),transparent 42%);
+  -webkit-mask:none;mask:none;-webkit-mask-composite:source-over;mask-composite:add;
+  box-shadow:inset 0 0 26px rgba(255,200,110,.05);
+}
+/* 상단 크리스탈 하이라이트 */
+.hero-card::after{
+  content:"";position:absolute;left:16%;right:16%;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,244,214,.85),transparent);
+}
+.hc-head{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 2px 12px;margin-bottom:12px;border-bottom:1px solid rgba(228,193,129,.18);
+}
+.hc-emblem img{
+  width:78px;height:auto;display:block;
+  filter:drop-shadow(0 2px 10px rgba(255,196,100,.5)) brightness(1.1) saturate(1.06);
+}
+.hc-live{
+  display:inline-flex;align-items:center;gap:6px;height:23px;padding:0 10px;border-radius:999px;
+  font-size:10.5px;font-weight:500;letter-spacing:-.01em;color:#FFEDC6;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(228,193,129,.22),rgba(228,193,129,.07));
+  border:1px solid rgba(228,193,129,.5);
+  box-shadow:inset 0 1px 0 rgba(255,240,205,.35),0 6px 16px -10px rgba(255,190,90,.9);
+}
+.hc-live i{width:6px;height:6px;border-radius:50%;background:#6EE7A0;animation:livePulse 2.2s ease-out infinite}
+@keyframes livePulse{
+  0%{box-shadow:0 0 0 0 rgba(110,231,160,.65)}
+  70%{box-shadow:0 0 0 7px rgba(110,231,160,0)}
+  100%{box-shadow:0 0 0 0 rgba(110,231,160,0)}
+}
+.hero-card-label{position:relative;z-index:1;font-size:9.5px;letter-spacing:.36em;color:#C9A25A;margin-bottom:4px}
+.hero-card h2{
+  position:relative;z-index:1;font-size:21px;margin-bottom:13px;color:#FFF8E8;
+  text-shadow:0 2px 18px rgba(255,200,110,.26);
+}
+
+.contact-list{gap:7px;position:relative;z-index:1}
+.contact-list li{
+  grid-template-columns:32px minmax(0,1fr) 28px;gap:9px;
+  padding:8px 9px;border-top:0;border-radius:11px;
+  border:1px solid rgba(228,193,129,.34);
+  background:
+    radial-gradient(120% 120% at 0% 0%,rgba(255,224,158,.13),transparent 58%),
+    linear-gradient(150deg,rgba(80,62,36,.78),rgba(28,21,15,.92) 58%,rgba(16,12,10,.96));
+  box-shadow:inset 0 1px 0 rgba(255,241,208,.24),inset 0 -1px 0 rgba(0,0,0,.75),0 10px 18px -14px rgba(0,0,0,1);
+  transition:border-color .25s,background .25s,transform .25s var(--ease);
+}
+.contact-list li:hover{
+  border-color:rgba(248,226,176,.55);transform:translateY(-1px);
+  background:linear-gradient(150deg,rgba(80,62,36,.8),rgba(26,20,15,.94));
+}
+.c-badge{width:32px;height:32px;border-radius:9px;box-shadow:0 6px 14px -8px rgba(0,0,0,.95)}
+.c-badge.is-kr,.c-badge.is-vn{
+  background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.18),rgba(24,18,12,.6));
+  border:1px solid rgba(228,193,129,.35);
+}
+.c-badge .ic{font-size:15px}
+.c-badge .ic-flag{width:23px;height:15.3px;border-radius:2px}
+.c-label{font-size:8.5px;letter-spacing:.18em;color:#B49B6E}
+.c-value{font-size:15px;color:#FFF7E6;letter-spacing:.01em}
+a.c-value:hover{color:#FFD98F}
+.copy-btn{width:28px;height:28px;color:#B49B6E;border-color:rgba(228,193,129,.22);background:rgba(255,220,150,.04)}
+.copy-btn:hover{color:#FFE7B4;border-color:rgba(228,193,129,.55);background:rgba(228,193,129,.14)}
+
+.hc-actions{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.hc-act{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;border-radius:10px;
+  font-family:var(--head);font-size:12px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;
+  border:1px solid transparent;text-align:center;
+  transition:transform .22s var(--ease),box-shadow .3s,background .3s,filter .3s;
+}
+.hc-act .ic{font-size:14px}
+.hc-act:hover{transform:translateY(-2px)}
+.hc-act-kakao{
+  color:#2B1E06;background:linear-gradient(180deg,#FFE95C,#F5D114);
+  box-shadow:0 8px 20px -12px rgba(254,229,0,.95),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.hc-act-tg{
+  color:#EAF7FF;background:linear-gradient(180deg,rgba(62,178,240,.95),rgba(26,130,188,.95));
+  box-shadow:0 8px 20px -12px rgba(42,171,238,.95),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.hc-act-tel{
+  color:#FFEEC4;border-color:rgba(228,193,129,.55);
+  background:linear-gradient(180deg,rgba(228,193,129,.24),rgba(228,193,129,.08));
+  box-shadow:inset 0 1px 0 rgba(255,240,205,.3),0 8px 18px -14px rgba(255,190,90,.8);
+}
+.hero-card-note{position:relative;z-index:1;margin-top:12px;padding-top:11px;border-top-color:rgba(228,193,129,.18);color:#BCA77E;font-size:12px}
+.hero-card-note .ic{color:#E4C181}
+
+/* ---------- contact · 골드 스포트라이트 ---------- */
+.contact{background:radial-gradient(80% 70% at 50% 30%,rgba(60,40,14,.45),transparent 70%)}
+.contact-bg img{filter:brightness(.5) saturate(1.15) sepia(.12)}
+.contact::after{
+  z-index:0;
+  background:
+    radial-gradient(58% 58% at 50% 34%,rgba(8,6,9,.30),rgba(8,6,9,.90) 74%),
+    linear-gradient(180deg,#070509,rgba(9,7,12,.72) 26%,rgba(8,6,10,.86) 68%,#070509);
+}
+.contact-spot{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.contact-spot i{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);border-radius:50%;display:block}
+.contact-spot i:nth-child(1){
+  width:1180px;height:1180px;
+  background:radial-gradient(circle,rgba(255,205,120,.22),rgba(255,190,90,.07) 42%,transparent 66%);
+}
+.contact-spot i:nth-child(2){width:780px;height:780px;border:1px solid rgba(228,193,129,.13);box-shadow:inset 0 0 90px rgba(255,205,120,.08)}
+.contact-spot i:nth-child(3){width:520px;height:520px;border:1px solid rgba(228,193,129,.07)}
+.contact-in{z-index:2}
+.contact-title em{
+  background:linear-gradient(100deg,#FBEFD0,#EBD09A 30%,#FFF9E8 44%,#E2C286 57%,#F9ECCD 70%,#C9A24E 88%,#F4E2B2);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(255,200,110,.28));
+}
+.contact-lead{color:#DCD0BC}
+.vip-card{
+  border-radius:16px;
+  border:1px solid rgba(228,193,129,.42);
+  background:
+    radial-gradient(120% 80% at 50% -12%,rgba(255,225,160,.16),transparent 60%),
+    linear-gradient(162deg,rgba(52,40,24,.90),rgba(16,12,10,.94) 52%,rgba(10,8,10,.96));
+  box-shadow:
+    0 0 0 1px rgba(122,90,28,.60),
+    0 0 0 5px rgba(9,7,10,.50),
+    0 0 0 6px rgba(228,193,129,.16),
+    0 30px 60px -42px #000,
+    inset 0 1px 0 rgba(255,244,214,.22);
+}
+.vip-card::before{background:linear-gradient(150deg,rgba(255,246,214,.75),transparent 36%,transparent 64%,rgba(228,193,129,.55))}
+.vip-card:hover{
+  transform:translateY(-6px);border-color:rgba(248,226,176,.7);
+  box-shadow:0 0 0 1px rgba(122,90,28,.7),0 0 0 5px rgba(9,7,10,.5),0 0 0 6px rgba(228,193,129,.3),
+    0 40px 80px -44px #000,0 0 40px -18px rgba(255,200,110,.55),inset 0 1px 0 rgba(255,244,214,.3);
+}
+.vip-k{color:#C9A25A}
+.vip-v{color:#FFF8E8;text-shadow:0 2px 14px rgba(255,200,110,.22)}
+.vip-desc{color:#A99A80}
+.vip-btn-tel{border-color:rgba(228,193,129,.55);color:#FFEEC4;background:linear-gradient(180deg,rgba(228,193,129,.20),rgba(228,193,129,.06))}
+.vip-btn-tel:hover{border-color:#F8E2B0;background:linear-gradient(180deg,rgba(228,193,129,.32),rgba(228,193,129,.12))}
+.contact-vip-note{color:#A99A80}
+.contact-vip-note .ic{color:#E4C181}
+.contact-vip-note b{color:#FBEFD0}
+.contact-sign{color:#EBD3A2}
+.contact-addr{background:rgba(10,8,6,.75);border-color:rgba(228,193,129,.28)}
+.contact-addr .ic{color:#E4C181}
+.contact-addr a{color:#FBEFD0}
+.stats-band{background:linear-gradient(180deg,rgba(26,20,12,.92),rgba(8,7,10,.55))}
+.footer{background:rgba(6,5,7,.92)}
+
+/* =====================================================================
+   CONCEPT A · REFINED — ODYSSEY VIP CONCIERGE PASS
+   딥 스모크 글래스 + 1px 샴페인 골드 헤어라인 + 마루부리(Maru Buri)
+   · 예약창을 '전화번호부'가 아닌 'VIP 전담 컨시어지 데스크'로 재구성
+   ===================================================================== */
+
+/* ---------- 4번 마루부리 웹폰트 ---------- */
+@font-face{
+  font-family:'MaruBuri';font-weight:400;font-style:normal;font-display:swap;
+  src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2') format('woff2');
+}
+@font-face{
+  font-family:'MaruBuri';font-weight:700;font-style:normal;font-display:swap;
+  src:url('https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2') format('woff2');
+}
+
+:root{
+  /* 한글 = 마루부리 / 영문·숫자 = Cinzel 이 먼저 받고, 한글은 마루부리로 */
+  --head:'Cinzel','MaruBuri',serif;
+  --serif:'Cinzel','MaruBuri',serif;
+  --display:'Cinzel','MaruBuri',serif;
+  --sans:'MaruBuri','Pretendard Variable',Pretendard,sans-serif;
+  --line:rgba(217,184,106,.20);
+  --line-hair:rgba(217,184,106,.14);
+  --smoke:rgba(10,8,14,.76);
+}
+
+/* ---------- 전면 타이포그래피 ---------- */
+body{font-family:var(--sans);letter-spacing:-.004em;line-height:1.78}
+h1,h2,h3,h4{font-family:var(--head);letter-spacing:-.012em}
+.hero h1{letter-spacing:-.022em;line-height:1.16;font-weight:700}
+.hero h1 em{font-weight:700}
+.hero-lead{font-family:var(--sans);font-size:16px;line-height:1.92;letter-spacing:-.004em;color:#DCCFBC}
+.hero-lead strong{font-weight:700}
+.hero .eyebrow{font-family:'Cinzel',var(--sans);letter-spacing:.3em;font-weight:400}
+.brand-txt strong{font-family:var(--head);font-weight:700;letter-spacing:-.005em;font-size:17.5px}
+.brand-txt small{letter-spacing:.22em}
+.nav a{font-family:var(--head);font-size:13.5px;font-weight:400;letter-spacing:-.005em;padding:10px 9px;white-space:nowrap}
+.nav{gap:1px}
+.header-in{gap:18px}
+.topbar-item,.tb-contact{font-family:var(--sans);letter-spacing:0}
+.tb-contact b{font-weight:700;font-family:'Cinzel',var(--sans);letter-spacing:.02em;font-size:13px}
+.btn{font-family:var(--head);font-weight:700;letter-spacing:-.005em}
+.hero-actions .btn{font-size:15px;font-weight:700}
+.hero-facts li{font-family:var(--sans);font-size:12.5px;letter-spacing:-.004em}
+.section-title,.sec-title{letter-spacing:-.015em}
+.section-lead,.sec-lead{font-family:var(--sans);letter-spacing:-.004em}
+
+/* =====================================================================
+   1. 히어로 예약창 — VIP 컨시어지 데스크
+   ===================================================================== */
+@media (min-width:1181px){.hero-in{grid-template-columns:minmax(0,1fr) 404px;gap:52px;align-items:center}}
+
+.hero-card{
+  position:relative;padding:20px 20px 16px;border-radius:16px;
+  border:1px solid rgba(217,184,106,.28);
+  background:
+    radial-gradient(130% 78% at 50% -12%,rgba(217,184,106,.075),transparent 62%),
+    rgba(10,8,14,.76);
+  -webkit-backdrop-filter:blur(24px) saturate(118%);
+  backdrop-filter:blur(24px) saturate(118%);
+  box-shadow:
+    0 20px 50px rgba(0,0,0,.65),
+    inset 0 1px 0 rgba(255,255,255,.08),
+    inset 0 0 46px rgba(217,184,106,.035);
+}
+/* 기존의 두꺼운 이중 프레임 · 크리스탈 라인 제거 */
+.hero-card::before,.hero-card::after{content:none}
+
+/* --- 헤더 --- */
+.hc-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 0 11px;margin-bottom:11px;border-bottom:1px solid rgba(217,184,106,.12);
+}
+.hc-emblem{display:inline-flex;align-items:center}
+.hc-emblem img{
+  width:72px;height:auto;display:block;
+  filter:drop-shadow(0 2px 9px rgba(217,184,106,.34)) brightness(1.04);
+}
+.hc-live{
+  display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;
+  font-family:var(--sans);font-size:9.5px;font-weight:400;letter-spacing:.02em;color:#EBD9B4;
+  white-space:nowrap;background:rgba(217,184,106,.06);
+  border:1px solid rgba(217,184,106,.26);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+.hc-live i{
+  width:5px;height:5px;border-radius:50%;background:rgba(217,184,106,.95);
+  animation:refPulse 2.8s ease-out infinite;
+}
+@keyframes refPulse{
+  0%{box-shadow:0 0 0 0 rgba(217,184,106,.42)}
+  70%{box-shadow:0 0 0 6px rgba(217,184,106,0)}
+  100%{box-shadow:0 0 0 0 rgba(217,184,106,0)}
+}
+
+/* --- 타이틀 & 서브카피 --- */
+.hero-card-label{
+  font-family:'Cinzel',serif;font-size:8.5px;font-weight:500;letter-spacing:.34em;
+  color:rgba(217,184,106,.74);margin:0 0 6px;
+}
+.hc-title{
+  font-family:var(--head);font-size:20px;font-weight:700;line-height:1.32;
+  letter-spacing:-.008em;color:#FCF6EA;margin:0 0 8px;
+}
+.hc-title em{
+  font-style:normal;
+  background:linear-gradient(96deg,#E8CB92 0%,#C9A24E 38%,#F4E2B4 62%,#C6A052 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hc-sub{
+  margin:0 0 13px;font-family:var(--sans);font-size:11.8px;line-height:1.74;
+  letter-spacing:-.004em;color:rgba(222,210,190,.86);
+}
+
+/* --- 3대 메리트 핀 스트라이프 --- */
+.hc-merits{
+  margin:0 0 13px;padding:3px 0;
+  border-top:1px solid rgba(217,184,106,.10);border-bottom:1px solid rgba(217,184,106,.10);
+}
+.hc-merits li{
+  display:flex;align-items:center;gap:7px;padding:5px 0;
+  font-family:var(--sans);font-size:10.8px;line-height:1.45;letter-spacing:-.004em;color:#D5C8B2;
+}
+.hc-merits li .ic{width:10px;height:10px;flex:none;color:rgba(226,196,138,.95)}
+.hc-merits li b{font-weight:700;color:#F1E4CA}
+
+/* --- 채널 카드 (카카오 / 텔레그램) --- */
+.hc-channels{display:flex;flex-direction:column;gap:7px}
+.ch-card{
+  position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;
+  gap:11px;padding:9px 11px;border-radius:10px;
+  border:1px solid rgba(217,184,106,.14);
+  background:linear-gradient(100deg,rgba(255,255,255,.038),rgba(255,255,255,.010) 62%,rgba(255,255,255,0));
+  transition:border-color .3s var(--ease),background .3s var(--ease),transform .3s var(--ease),box-shadow .3s;
+}
+.ch-card:hover,.ch-card:focus-visible{
+  border-color:rgba(217,184,106,.34);transform:translateY(-1px);
+  background:linear-gradient(100deg,rgba(217,184,106,.10),rgba(217,184,106,.032) 62%,rgba(217,184,106,.01));
+  box-shadow:0 10px 26px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.ch-sym{
+  width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;
+  position:relative;
+}
+.ch-sym .ic{width:18px;height:18px}
+.ch-card.is-kakao .ch-sym{background:#FEE500;color:#3A1D1D;box-shadow:0 4px 14px -8px rgba(254,229,0,.55)}
+.ch-card.is-tg .ch-sym{background:linear-gradient(150deg,#45BEF8,#2199D6);color:#fff;box-shadow:0 4px 14px -8px rgba(42,171,238,.55)}
+.ch-body{display:flex;flex-direction:column;gap:0;min-width:0}
+.ch-k{
+  font-family:'Cinzel',serif;font-size:8px;font-weight:500;letter-spacing:.22em;
+  color:rgba(217,184,106,.68);line-height:1.5;
+}
+.ch-v{
+  font-family:'Cinzel',var(--sans);font-size:16px;font-weight:600;letter-spacing:.03em;
+  color:#FCF6EA;line-height:1.28;
+}
+.ch-d{
+  font-family:var(--sans);font-size:9.5px;line-height:1.5;letter-spacing:-.004em;
+  color:rgba(205,193,175,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ch-mini{
+  display:inline-flex;align-items:center;gap:4px;height:25px;padding:0 9px;border-radius:999px;
+  border:1px solid rgba(217,184,106,.28);background:rgba(217,184,106,.07);
+  font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:-.01em;
+  color:#F0DDB4;white-space:nowrap;transition:background .3s,border-color .3s,color .3s;
+}
+.ch-mini .ic{width:9px;height:9px}
+.ch-card:hover .ch-mini{border-color:rgba(217,184,106,.5);background:rgba(217,184,106,.16);color:#FFF3D6}
+
+/* --- 직통 전화 바 (한국 + 베트남) --- */
+.hc-tel{
+  margin-top:7px;border-radius:10px;overflow:hidden;
+  border:1px solid rgba(217,184,106,.14);
+  background:linear-gradient(100deg,rgba(255,255,255,.038),rgba(255,255,255,.010) 62%,rgba(255,255,255,0));
+  transition:border-color .3s var(--ease),background .3s var(--ease);
+}
+.hc-tel:hover{border-color:rgba(217,184,106,.26)}
+.hc-tel-h{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 11px 6px;border-bottom:1px solid rgba(217,184,106,.10);
+}
+.hc-tel-h .hd{display:inline-flex;align-items:center;gap:5px;font-family:var(--sans);
+  font-size:9.5px;letter-spacing:-.005em;color:rgba(217,184,106,.78)}
+.hc-tel-h .hd .ic{width:10px;height:10px;color:rgba(217,184,106,.85)}
+.hc-tel-h em{font-style:normal;font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:.28em;color:rgba(217,184,106,.45)}
+.hc-tel-row{display:grid;grid-template-columns:1fr 1fr}
+.hc-tel-row a{
+  display:flex;align-items:center;gap:8px;padding:8px 11px;min-width:0;
+  transition:background .3s;
+}
+.hc-tel-row a + a{border-left:1px solid rgba(217,184,106,.10)}
+.hc-tel-row a:hover{background:rgba(217,184,106,.08)}
+.hc-tel-row .ic-flag{width:21px;height:14px;border-radius:2px;flex:none;
+  box-shadow:0 1px 3px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14)}
+.hc-tel-row span{display:flex;flex-direction:column;min-width:0}
+.hc-tel-row b{
+  font-family:'Cinzel',var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.02em;
+  color:#FCF6EA;line-height:1.35;white-space:nowrap;
+}
+.hc-tel-row small{font-family:var(--sans);font-size:8.5px;letter-spacing:.01em;color:rgba(205,193,175,.58);line-height:1.4}
+
+/* --- 신뢰 문장 & 하단 메타 --- */
+.hc-trust{
+  margin:12px 0 0;padding-top:11px;border-top:1px solid rgba(217,184,106,.10);
+  font-family:var(--sans);font-size:10.5px;line-height:1.72;letter-spacing:-.004em;
+  color:rgba(214,201,180,.74);text-align:center;
+}
+.hero-card-note{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:8px 0 0;padding:0;border:0;
+  font-family:var(--sans);font-size:10px;letter-spacing:.005em;color:rgba(217,184,106,.62);
+}
+.hero-card-note .ic{width:10px;height:10px;color:rgba(217,184,106,.7)}
+
+/* =====================================================================
+   2. 하단 #contact — 같은 재질 · 같은 태도
+   ===================================================================== */
+.contact-lead{font-family:var(--sans);font-size:15px;line-height:1.88;color:#E1D5C3;letter-spacing:-.004em}
+.contact-title{letter-spacing:-.018em}
+.vip-card{
+  border-radius:15px;
+  border:1px solid rgba(217,184,106,.26);
+  background:
+    radial-gradient(130% 80% at 50% -14%,rgba(217,184,106,.07),transparent 60%),
+    rgba(10,8,14,.76);
+  -webkit-backdrop-filter:blur(24px) saturate(115%);
+  backdrop-filter:blur(24px) saturate(115%);
+  box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 46px rgba(217,184,106,.03);
+  transition:transform .4s var(--ease),border-color .4s,box-shadow .4s,background .4s;
+}
+.vip-card::before,.vip-card::after{content:none}
+.vip-card:hover{
+  transform:translateY(-3px);border-color:rgba(217,184,106,.44);
+  background:
+    radial-gradient(130% 80% at 50% -14%,rgba(217,184,106,.11),transparent 60%),
+    rgba(12,9,16,.80);
+  box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 34px -20px rgba(217,184,106,.42),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.vip-k{font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:.26em;color:rgba(217,184,106,.66);font-weight:500}
+.vip-v{font-family:'Cinzel',var(--sans);font-size:19px;font-weight:600;letter-spacing:.02em;color:#FCF6EA;text-shadow:none}
+.vip-desc{font-family:var(--sans);font-size:12px;line-height:1.7;letter-spacing:-.004em;color:rgba(205,193,175,.66)}
+.vip-tag{
+  font-family:var(--sans);font-size:8.5px;letter-spacing:.06em;font-weight:700;color:#F6E8C8;
+  padding:4px 9px;border-radius:999px;
+  background:rgba(217,184,106,.14);border:1px solid rgba(217,184,106,.30);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+/* 채널 심볼의 과한 네온 글로우 정돈 */
+.is-kakao .vip-badge{box-shadow:0 0 0 1px rgba(254,229,0,.30),0 8px 20px -14px rgba(0,0,0,.9)}
+.is-tg .vip-badge{box-shadow:0 0 0 1px rgba(42,171,238,.30),0 8px 20px -14px rgba(0,0,0,.9)}
+.is-kr .vip-badge,.is-vn .vip-badge{
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.13),rgba(255,255,255,.03));
+  border:1px solid rgba(217,184,106,.32);box-shadow:0 8px 20px -14px rgba(0,0,0,.9);
+}
+/* 버튼은 전부 샴페인 헤어라인으로 통일 (노랑/파랑 네온 제거) */
+.vip-btn{
+  font-family:var(--head);font-weight:700;font-size:12.5px;letter-spacing:-.005em;height:42px;
+  border:1px solid rgba(217,184,106,.30);color:#F2E0B8;
+  background:linear-gradient(180deg,rgba(217,184,106,.13),rgba(217,184,106,.05));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+}
+.vip-btn:hover{
+  transform:translateY(-1px);border-color:rgba(217,184,106,.52);color:#FFF6DE;
+  background:linear-gradient(180deg,rgba(217,184,106,.22),rgba(217,184,106,.09));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 26px -18px rgba(217,184,106,.7);
+}
+.vip-btn-kakao,.vip-btn-tg,.vip-btn-tel{color:#F2E0B8;background:linear-gradient(180deg,rgba(217,184,106,.13),rgba(217,184,106,.05))}
+.vip-btn-kakao:hover,.vip-btn-tg:hover,.vip-btn-tel:hover{
+  color:#FFF6DE;background:linear-gradient(180deg,rgba(217,184,106,.22),rgba(217,184,106,.09));
+}
+.contact-vip-note{font-family:var(--sans);font-size:12.5px;letter-spacing:-.004em;color:rgba(205,193,175,.72)}
+.contact-vip-note b{font-weight:700;color:#F1E4CA}
+.contact-sign{font-family:var(--head);font-size:13.5px;letter-spacing:-.005em;color:#EBD9B4}
+.contact-addr{
+  background:rgba(10,8,14,.62);border:1px solid rgba(217,184,106,.22);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);font-family:var(--sans);
+}
+.contact-addr a{font-family:var(--sans);letter-spacing:-.004em}
+
+/* 푸터 · 마퀴 등 남은 텍스트도 같은 결로 */
+.footer-brand strong{letter-spacing:-.01em}
+.footer-col a{font-family:var(--sans);letter-spacing:-.004em}
+.faq summary,.faq p{font-family:var(--sans);letter-spacing:-.004em}
+.pcard,.price-card,.room-card{font-family:var(--sans)}
+
+/* ---------- 좁은 화면 보정 ---------- */
+@media (max-width:720px){
+  .hero-lead{font-size:15px;line-height:1.86}
+  .contact-lead{font-size:13.5px;line-height:1.82}
+  .hc-title{font-size:19px}
+  .hc-sub{font-size:11.5px}
+  .nav a{font-size:14px}
+}
+
+/* ---------- A안 마감: 가독성 · 정렬 ---------- */
+.hero-lead{text-shadow:0 1px 16px rgba(0,0,0,.55)}
+@media (max-width:1180px){
+  .hero-card{margin-inline:auto;width:100%}
+}
+.contact-lead{text-shadow:0 1px 14px rgba(0,0,0,.45)}
