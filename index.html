@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261202e">
+<link rel="stylesheet" href="styles.css?v=20261202f">
 
 <script type="application/ld+json">
 {
@@ -85,6 +85,9 @@
 <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-kakao" viewBox="0 0 24 24"><g transform="translate(12 12) scale(0.933) translate(-12 -11.58)"><path d="M12 3.1c-4.9 0-8.9 3.1-8.9 6.9 0 2.5 1.6 4.7 4.1 6l-.9 3.5c-.1.4.3.7.6.5l3.8-2.4c.4.1.9.1 1.3.1 4.9 0 8.9-3.1 8.9-6.9S16.9 3.1 12 3.1z" fill="currentColor"/></g></symbol>
   <symbol id="i-telegram" viewBox="0 0 24 24"><g transform="translate(12 12) scale(0.997) translate(-11.78 -11.4)"><path d="M21.1 4.2 18.4 19c-.2 1-.8 1.2-1.6.8l-4.4-3.2-2.1 2c-.2.2-.4.4-.9.4l.3-4.4 7.9-7.1c.3-.3-.1-.5-.5-.2L7.3 13.6l-4.2-1.3c-.9-.3-.9-.9.2-1.3L19.8 2.9c.8-.3 1.4.2 1.3 1.3z" fill="currentColor"/></g></symbol>
+  <!-- 국기 — 이모지 대신 벡터(윈도우 PC에서도 컬러로 선명하게) -->
+  <symbol id="i-flag-vn" viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#DA251D"/><path d="M12 3.8 12.94 6.7 15.99 6.7 13.53 8.5 14.47 11.4 12 9.6 9.53 11.4 10.47 8.5 8.01 6.7 11.06 6.7Z" fill="#FFE100"/></symbol>
+  <symbol id="i-flag-kr" viewBox="0 0 24 16"><rect width="24" height="16" rx="2" fill="#FFFFFF"/><g transform="translate(12 8) scale(0.166667)"><g stroke="#0B0B0B" stroke-width="5"><path transform="rotate(33.69007)" d="M-50-12v24m6 0v-24m6 0v24m76 0V1m0-2v-11m6 0v11m0 2v11m6 0V1m0-2v-11"/><path transform="rotate(-33.69007)" d="M-50-12v24m6 0V1m0-2v-11m6 0v24m76 0V1m0-2v-11m6 0v24m6 0V1m0-2v-11"/></g><g transform="rotate(33.69007)"><path fill="#CD2E3A" d="M12 0a18 18 0 11-36 0 24 24 0 1148 0"/><path fill="#0047A0" d="M-24 0a24 24 0 1048 0A12 12 0 100 0a12 12 0 11-24 0"/></g></g></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.6c.5-.5 1.3-.4 1.7.2l2 2.9c.3.5.2 1.2-.2 1.6l-1 1c-.2.2-.2.5-.1.7 1 1.9 2.6 3.5 4.5 4.4.3.1.5.1.7-.1l1-1c.4-.4 1.1-.5 1.6-.2l2.9 2c.6.4.7 1.2.2 1.7l-1.3 1.3c-.9.9-2.2 1.2-3.4.7-3.1-1.2-5.8-3.3-7.7-6.1-1-1.5-1.6-3.1-1.5-4.8 0-.8.4-1.6 1-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -113,9 +116,9 @@
       <span class="topbar-item topbar-time"><svg class="ic"><use href="#i-clock"></use></svg> 17:00 ~ 02:00 영업 · 1·2부 언제든 예약 문의</span>
     </div>
     <div class="topbar-contacts">
-      <a class="tb-contact" href="tel:+84931055185"><svg class="ic"><use href="#i-phone"></use></svg><span class="tb-k">베트남</span><b>093 105 5185</b></a>
+      <a class="tb-contact" href="tel:+84931055185" aria-label="베트남 093 105 5185"><svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-vn"></use></svg><span class="tb-k">베트남</span><b>093 105 5185</b></a>
       <span class="topbar-sep" aria-hidden="true"></span>
-      <a class="tb-contact" href="tel:+821095161122"><svg class="ic"><use href="#i-phone"></use></svg><span class="tb-k">한국</span><b>010-9516-1122</b></a>
+      <a class="tb-contact" href="tel:+821095161122" aria-label="한국 010-9516-1122"><svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-kr"></use></svg><span class="tb-k">한국</span><b>010-9516-1122</b></a>
       <span class="topbar-sep" aria-hidden="true"></span>
       <button class="tb-contact" type="button" data-copy="KTVLEE" aria-label="카카오톡 아이디 KTVLEE 복사"><svg class="ic"><use href="#i-kakao"></use></svg><span class="tb-k">카톡</span><b>KTVLEE</b></button>
       <span class="topbar-sep" aria-hidden="true"></span>
@@ -148,7 +151,7 @@
 
     <div class="header-cta">
       <a class="btn btn-tg btn-sm" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램</a>
-      <a class="btn btn-kakao btn-sm" href="#contact" data-copy="KTVLEE"><svg class="ic"><use href="#i-kakao"></use></svg> 카톡 KTVLEE</a>
+      <a class="btn btn-kakao btn-sm" href="#contact" data-copy="KTVLEE"><svg class="ic"><use href="#i-kakao"></use></svg> 카카오톡</a>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -167,7 +170,7 @@
   <a href="#channels">채널 <span>Channels</span></a>
   <a href="#faq">자주 묻는 질문 <span>FAQ</span></a>
   <div class="mobile-nav-cta">
-    <a class="btn btn-kakao" href="#contact" data-copy="KTVLEE"><svg class="ic"><use href="#i-kakao"></use></svg> 카카오톡 KTVLEE</a>
+    <a class="btn btn-kakao" href="#contact" data-copy="KTVLEE"><svg class="ic"><use href="#i-kakao"></use></svg> 카카오톡</a>
     <a class="btn btn-tg" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램</a>
   </div>
   <a class="btn btn-ghost mobile-nav-tel" href="tel:+821095161122">010-9516-1122</a>
@@ -199,7 +202,7 @@
           처음 오는 밤도 편하게, 입장부터 나올 때까지 제가 직접 챙깁니다.
         </p>
         <div class="hero-actions" data-reveal style="--d:.2s">
-          <a class="btn btn-kakao btn-lg" href="#contact" data-copy="KTVLEE"><svg class="ic"><use href="#i-kakao"></use></svg> 카카오톡으로 예약</a>
+          <a class="btn btn-kakao btn-lg" href="#contact" data-copy="KTVLEE"><svg class="ic"><use href="#i-kakao"></use></svg> 카카오톡 예약</a>
           <a class="btn btn-tg btn-lg" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램 예약</a>
           <a class="btn btn-line btn-lg" href="#reserve">예약 안내 보기 <svg class="ic"><use href="#i-arrow-right"></use></svg></a>
         </div>
@@ -635,7 +638,7 @@
         </div>
         <div class="reserve-note-cta">
           <a class="btn btn-kakao btn-lg" href="#contact" data-copy="KTVLEE"><svg class="ic"><use href="#i-kakao"></use></svg> 지금 예약 문의</a>
-          <a class="btn btn-line" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램 @KTVLEE</a>
+          <a class="btn btn-line btn-lg" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램 @KTVLEE</a>
         </div>
       </div>
     </div>
@@ -2088,7 +2091,7 @@
         <p data-reveal style="--d:.1s">답이 없는 질문은 카카오톡 <strong>KTVLEE</strong> · 텔레그램 <strong>@KTVLEE</strong> · 베트남 <strong>093 105 5185</strong> · 한국 <strong>010-9516-1122</strong>, 편한 곳으로 보내 주세요. 제가 직접 답합니다.</p>
         <div class="faq-cta" data-reveal style="--d:.14s">
           <a class="btn btn-kakao" href="#contact" data-copy="KTVLEE"><svg class="ic"><use href="#i-kakao"></use></svg> 카톡으로 질문하기</a>
-          <a class="btn btn-tg" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램 예약 (@KTVLEE)</a>
+          <a class="btn btn-tg" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램 예약</a>
         </div>
       </div>
 
@@ -2245,6 +2248,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=20261202e"></script>
+<script src="script.js?v=20261202f"></script>
 </body>
 </html>
