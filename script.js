@@ -90,7 +90,7 @@
     function start() {
       if (reduceMotion) return;
       stop();
-      timer = setInterval(function () { show(idx + 1); }, 4800);
+      timer = setInterval(function () { show(idx + 1); }, 3200);
     }
     function restart() { stop(); start(); }
 
