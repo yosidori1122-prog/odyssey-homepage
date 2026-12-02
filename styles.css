@@ -1287,7 +1287,13 @@ a.c-value:hover{color:var(--gold-2)}
   position:relative;z-index:2;
 }
 .price-weekend b{color:var(--ember);font-weight:600;filter:brightness(1.35)}
-.price-cta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px;position:relative;z-index:2}
+.price-cta-note{
+  text-align:center;color:var(--gold-2);font-family:var(--serif);
+  font-size:15px;line-height:1.7;letter-spacing:-.01em;
+  margin:26px 0 14px;position:relative;z-index:2;
+}
+.price-cta-note b{color:var(--gold-1);font-weight:600}
+.price-cta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:0;position:relative;z-index:2}
 .price-cta .btn{width:100%;min-width:0;padding:0 18px;justify-content:center;text-align:center}
 
 @media (max-width:1180px){
@@ -1312,6 +1318,7 @@ a.c-value:hover{color:var(--gold-2)}
   .room-cap{font-size:10px;padding:4px 9px;top:8px;left:8px}
   .room-no{font-size:9.5px;top:10px;right:10px}
   .room-note{font-size:12.8px;padding:17px 18px}
+  .price-cta-note{font-size:13px;margin:20px 0 12px}
   .room-count strong{font-size:38px}
   .price-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .price-grid .pcard:last-child{grid-column:span 2}
