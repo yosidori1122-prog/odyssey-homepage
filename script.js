@@ -225,6 +225,60 @@
     });
   });
 
+  /* ---------- kakao talk : copy ID → launch app → VIP guide ---------- */
+  var kkModal = $('#kakaoModal');
+  var kkLaunch = $('#kakaoLaunch');
+  var kkLastFocus = null;
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  var isMobile = isAndroid || isIOS;
+  var KAKAO_SCHEME = 'kakaotalk://launch';
+  var KAKAO_INTENT = 'intent:#Intent;package=com.kakao.talk;action=android.intent.action.VIEW;end;';
+
+  function kakaoHref() { return isAndroid ? KAKAO_INTENT : KAKAO_SCHEME; }
+
+  function openKakaoModal() {
+    if (!kkModal) return;
+    kkLastFocus = document.activeElement;
+    if (kkLaunch) kkLaunch.setAttribute('href', kakaoHref());
+    kkModal.classList.add('is-open');
+    kkModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('nav-open');
+    var x = $('#kakaoClose');
+    if (x) x.focus({ preventScroll: true });
+  }
+  function closeKakaoModal() {
+    if (!kkModal) return;
+    kkModal.classList.remove('is-open');
+    kkModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('nav-open');
+    if (kkLastFocus && kkLastFocus.focus) kkLastFocus.focus({ preventScroll: true });
+  }
+  function launchKakaoApp() {
+    if (!isMobile) return;
+    try { window.location.href = kakaoHref(); } catch (err) { /* app not installed */ }
+  }
+  $$('[data-kakao]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      copyText('KTVLEE').then(function (ok) {
+        openKakaoModal();
+        if (ok) showToast('카카오톡 ID <b>KTVLEE</b> 복사 완료');
+        /* 모바일은 모달이 그려진 뒤 카카오톡 앱을 바로 띄운다 */
+        if (isMobile) setTimeout(launchKakaoApp, 280);
+      });
+    });
+  });
+  if (kkModal) {
+    $$('[data-close-kakao]', kkModal).forEach(function (el) {
+      el.addEventListener('click', closeKakaoModal);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && kkModal.classList.contains('is-open')) closeKakaoModal();
+    });
+  }
+
   /* ---------- guide tabs ---------- */
   var tabs = $$('.tab');
   var panels = $$('.panel');
@@ -420,7 +474,7 @@
 
   /* ---------- smooth anchor for data-copy anchors (already prevented) ---------- */
   $$('a[href^="#"]').forEach(function (link) {
-    if (link.hasAttribute('data-copy')) return;
+    if (link.hasAttribute('data-copy') || link.hasAttribute('data-kakao')) return;
     link.addEventListener('click', function (e) {
       var id = link.getAttribute('href');
       if (id === '#' || id.length < 2) return;
