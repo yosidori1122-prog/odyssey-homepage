@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/assets/og-odyssey-room.jpg</image:loc>
+      <image:title>오딧세이 가라오케 13 Yersin 단체 라운지 룸</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/assets/odyssey-ext.jpg</image:loc>
+      <image:title>오딧세이 가라오케 정문 — 13 Yersin, Bến Thành</image:title>
+    </image:image>
   </url>
 </urlset>
