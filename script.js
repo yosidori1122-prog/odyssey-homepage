@@ -72,7 +72,15 @@
         sl.classList.toggle('is-active', on);
         if (on) {
           var img = sl.querySelector('img');
-          if (img) { img.style.animation = 'none'; void img.offsetWidth; img.style.animation = ''; }
+          if (img) {
+            if (img.getAttribute('data-src')) {
+              img.src = img.getAttribute('data-src');
+              if (img.getAttribute('data-srcset')) img.srcset = img.getAttribute('data-srcset');
+              img.removeAttribute('data-src');
+              img.removeAttribute('data-srcset');
+            }
+            img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+          }
         }
       });
       dots.forEach(function (d, k) {
@@ -82,6 +90,7 @@
       var cur = slides[idx];
       if (labelNo) labelNo.textContent = cur.getAttribute('data-no') || '';
       if (labelTxt) labelTxt.textContent = cur.getAttribute('data-label') || '';
+      warm(idx + 1);
       if (userAction) restart();
     }
     function next() { show(idx + 1, true); }
@@ -99,6 +108,17 @@
     dots.forEach(function (d, k) {
       d.addEventListener('click', function () { show(k, true); });
     });
+
+    /* 첫 화면 이후 다음 슬라이드만 미리 받아 둔다 (나머지는 넘길 때 로드) */
+    function warm(k) {
+      var sl = slides[(k + slides.length) % slides.length];
+      var im = sl && sl.querySelector('img');
+      if (!im || !im.getAttribute('data-src')) return;
+      var pre = new Image();
+      if (im.getAttribute('data-srcset')) pre.srcset = im.getAttribute('data-srcset');
+      pre.src = im.getAttribute('data-src');
+    }
+    window.addEventListener('load', function () { setTimeout(function () { warm(1); }, 1200); });
 
     var hero = $('.hero');
     if (hero) {

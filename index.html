@@ -3,12 +3,31 @@
 <head>
 <meta charset="utf-8">
 <!-- Google Analytics 4 (GA4) — 호치민가라오케이실장 홈페이지 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-7JLMF53H84"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-7JLMF53H84');
+/* GA4 — 측정 ID G-7JLMF53H84. 태그는 그대로 두고 로드 시점만 미룬다
+   (첫 스크롤·터치·키 입력 때 즉시, 그 외에는 15초 뒤 / 페이지를 떠날 때). */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-7JLMF53H84');
+(function(){
+  var loaded = false;
+  function loadGA(){
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7JLMF53H84';
+    document.head.appendChild(s);
+  }
+  ['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(e){
+    window.addEventListener(e, loadGA, {once:true, passive:true});
+  });
+  if (document.readyState === 'complete') { setTimeout(loadGA, 15000); }
+  else { window.addEventListener('load', function(){ setTimeout(loadGA, 15000); }); }
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'hidden') loadGA();
+  });
+})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>호치민가라오케이실장 | 사이공 이실장 · 오딧세이 가라오케 13 Yersin</title>
@@ -41,14 +60,8 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/room-01-hero.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261203R">
+<link rel="preload" as="image" href="assets/room-01-hero-h1300.webp" imagesrcset="assets/room-01-hero-h800.webp 800w, assets/room-01-hero-h1300.webp 1300w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=20261204P">
 
 <script type="application/ld+json">
 {
@@ -166,11 +179,11 @@
       <span class="topbar-item topbar-time"><svg class="ic"><use href="#i-clock"></use></svg> 17:00 ~ 02:00 영업 · 1·2부 언제든 예약 문의</span>
     </div>
     <div class="topbar-contacts">
-      <a class="tb-contact" href="tel:+84931055185" aria-label="베트남 093 105 5185"><svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-vn"></use></svg><span class="tb-k">베트남</span><b>093 105 5185</b></a>
+      <a class="tb-contact" href="tel:+84931055185"><svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-vn"></use></svg><span class="tb-k">베트남</span><b>093 105 5185</b></a>
       <span class="topbar-sep" aria-hidden="true"></span>
-      <a class="tb-contact" href="tel:+821095161122" aria-label="한국 010-9516-1122"><svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-kr"></use></svg><span class="tb-k">한국</span><b>010-9516-1122</b></a>
+      <a class="tb-contact" href="tel:+821095161122"><svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-kr"></use></svg><span class="tb-k">한국</span><b>010-9516-1122</b></a>
       <span class="topbar-sep" aria-hidden="true"></span>
-      <button class="tb-contact" type="button" data-kakao aria-label="카카오톡 아이디 KTVLEE 복사"><svg class="ic"><use href="#i-kakao"></use></svg><span class="tb-k">카톡</span><b>KTVLEE</b></button>
+      <button class="tb-contact" type="button" data-kakao><svg class="ic"><use href="#i-kakao"></use></svg><span class="tb-k">카톡</span><b>KTVLEE</b><span class="sr-only"> 복사</span></button>
       <span class="topbar-sep" aria-hidden="true"></span>
       <a class="tb-contact" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg><span class="tb-k">텔레그램</span><b>@KTVLEE</b></a>
     </div>
@@ -179,8 +192,8 @@
 
 <header class="header" id="header">
   <div class="wrap header-in">
-    <a class="brand" href="#top" aria-label="처음으로">
-      <span class="brand-mark" aria-hidden="true"><img src="assets/odyssey-wing-mark.png" alt="" width="76" height="23" decoding="async"></span>
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><img src="assets/odyssey-wing-mark.webp" alt="" width="76" height="23" decoding="async"></span>
       <span class="brand-txt">
         <strong>사이공 이실장</strong>
         <small>ODYSSEY KARAOKE · SAIGON</small>
@@ -230,15 +243,15 @@
   <!-- ================= HERO ================= -->
   <section class="hero" id="top">
     <div class="hero-bg" aria-hidden="true">
-      <div class="hero-slide is-active" data-no="01" data-label="15인 이상 · 단체 라운지"><img src="assets/room-01-hero.webp" alt="" width="1800" height="1350" fetchpriority="high" decoding="async"></div>
-      <div class="hero-slide" data-no="03" data-label="1~2인 · 웜 골드 대리석 룸"><img src="assets/room-03.webp" alt="" width="1440" height="1080" loading="lazy" decoding="async"></div>
-      <div class="hero-slide" data-no="04" data-label="1~2인 · 레드 벨벳 룸"><img src="assets/room-04.webp" alt="" width="1440" height="1080" loading="lazy" decoding="async"></div>
-      <div class="hero-slide" data-no="06" data-label="5~6인 · 실버 그린 룸"><img src="assets/room-06.webp" alt="" width="1440" height="1080" loading="lazy" decoding="async"></div>
-      <div class="hero-slide" data-no="12" data-label="2~3인 · 핫핑크 룸"><img src="assets/room-12.webp" alt="" width="1440" height="1080" loading="lazy" decoding="async"></div>
-      <div class="hero-slide" data-no="11" data-label="약 3인 · 프로젝터 룸"><img src="assets/room-11.webp" alt="" width="1440" height="1080" loading="lazy" decoding="async"></div>
-      <div class="hero-slide" data-no="02" data-label="3~4인 · 로즈 미러 룸"><img src="assets/room-02.webp" alt="" width="1440" height="1080" loading="lazy" decoding="async"></div>
-      <div class="hero-slide" data-no="10" data-label="5~6인 · 블루 리지 룸"><img src="assets/room-10.webp" alt="" width="1440" height="1080" loading="lazy" decoding="async"></div>
-      <div class="hero-slide" data-no="입구" data-label="13 Yersin · 오딧세이 입구 야경"><img src="assets/odyssey-ext.webp" alt="" width="966" height="725" loading="lazy" decoding="async"></div>
+      <div class="hero-slide is-active" data-no="01" data-label="15인 이상 · 단체 라운지"><img src="assets/room-01-hero-h800.webp" srcset="assets/room-01-hero-h800.webp 800w, assets/room-01-hero-h1300.webp 1300w" sizes="100vw" alt="" width="1800" height="1350" fetchpriority="high" decoding="async"></div>
+      <div class="hero-slide" data-no="03" data-label="1~2인 · 웜 골드 대리석 룸"><img data-src="assets/room-03-h800.webp" data-srcset="assets/room-03-h800.webp 800w, assets/room-03-h1300.webp 1300w" sizes="100vw" alt="" width="1440" height="1080" decoding="async"></div>
+      <div class="hero-slide" data-no="04" data-label="1~2인 · 레드 벨벳 룸"><img data-src="assets/room-04-h800.webp" data-srcset="assets/room-04-h800.webp 800w, assets/room-04-h1300.webp 1300w" sizes="100vw" alt="" width="1440" height="1080" decoding="async"></div>
+      <div class="hero-slide" data-no="06" data-label="5~6인 · 실버 그린 룸"><img data-src="assets/room-06-h800.webp" data-srcset="assets/room-06-h800.webp 800w, assets/room-06-h1300.webp 1300w" sizes="100vw" alt="" width="1440" height="1080" decoding="async"></div>
+      <div class="hero-slide" data-no="12" data-label="2~3인 · 핫핑크 룸"><img data-src="assets/room-12-h800.webp" data-srcset="assets/room-12-h800.webp 800w, assets/room-12-h1300.webp 1300w" sizes="100vw" alt="" width="1440" height="1080" decoding="async"></div>
+      <div class="hero-slide" data-no="11" data-label="약 3인 · 프로젝터 룸"><img data-src="assets/room-11-h800.webp" data-srcset="assets/room-11-h800.webp 800w, assets/room-11-h1300.webp 1300w" sizes="100vw" alt="" width="1440" height="1080" decoding="async"></div>
+      <div class="hero-slide" data-no="02" data-label="3~4인 · 로즈 미러 룸"><img data-src="assets/room-02-h800.webp" data-srcset="assets/room-02-h800.webp 800w, assets/room-02-h1300.webp 1300w" sizes="100vw" alt="" width="1440" height="1080" decoding="async"></div>
+      <div class="hero-slide" data-no="10" data-label="5~6인 · 블루 리지 룸"><img data-src="assets/room-10-h800.webp" data-srcset="assets/room-10-h800.webp 800w, assets/room-10-h1300.webp 1300w" sizes="100vw" alt="" width="1440" height="1080" decoding="async"></div>
+      <div class="hero-slide" data-no="입구" data-label="13 Yersin · 오딧세이 입구 야경"><img data-src="assets/odyssey-ext-h800.webp" data-srcset="assets/odyssey-ext-h800.webp 800w, assets/odyssey-ext.webp 966w" sizes="100vw" alt="" width="966" height="725" decoding="async"></div>
     </div>
     <div class="hero-veil" aria-hidden="true"></div>
     <div class="wrap hero-in">
@@ -265,7 +278,7 @@
 
       <aside class="hero-card" data-reveal style="--d:.3s" aria-label="예약 연락처">
         <div class="hc-head">
-          <span class="hc-emblem" aria-hidden="true"><img src="assets/odyssey-wing-mark.png" alt="" width="76" height="23" decoding="async"></span>
+          <span class="hc-emblem" aria-hidden="true"><img src="assets/odyssey-wing-mark.webp" alt="" width="76" height="23" decoding="async"></span>
           <span class="hc-live"><i aria-hidden="true"></i>실시간 예약 중</span>
         </div>
 
@@ -867,7 +880,7 @@
       </div>
 
       <div class="panels">
-        <article class="panel is-active" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+        <div class="panel is-active" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
           <div class="panel-copy">
             <h3>한인 가라오케, 처음이어도 괜찮습니다</h3>
             <p>가라오케는 노래만 부르는 곳이 아닙니다. 쇼업으로 종업원을 소개받고, 함께 시간을 보낼 사람을 고르는 <strong>초이스</strong>가 자리마다 있습니다. 처음에는 이 두 단어만 알아도 절반은 끝납니다.</p>
@@ -883,9 +896,9 @@
             <li><a href="https://blog.naver.com/hochimin_lee/224498527117" target="_blank" rel="noopener"><span class="pl-ch">네이버 블로그</span><span class="pl-t">계산서, 같은 방인데 왜 두 배가 나올까?</span></a></li>
             <li><a href="https://cafe.naver.com/hcmhp/424" target="_blank" rel="noopener"><span class="pl-ch">네이버 카페</span><span class="pl-t">카페판 — 오후 5~7시 순번과 2부 시간, 예약 팁 다섯 가지</span></a></li>
           </ul>
-        </article>
+        </div>
 
-        <article class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+        <div class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
           <div class="panel-copy">
             <h3>클럽은 테이블, 루프톱은 시간</h3>
             <p>호치민의 클럽은 테이블을 잡느냐가 분위기를 가릅니다. VIP 테이블이 늘 답은 아니고, 루프톱은 해가 진 직후가 가장 좋습니다. 라이브 음악 바는 클럽이 부담스러운 날의 좋은 대안입니다.</p>
@@ -900,9 +913,9 @@
             <li><a href="https://blog.naver.com/dorishot1122/224490513587" target="_blank" rel="noopener"><span class="pl-ch">네이버 블로그</span><span class="pl-t">클럽보다 라이브 음악 바가 더 재미있을까?</span></a></li>
             <li><a href="https://blog.naver.com/dorishot1122/224469316449" target="_blank" rel="noopener"><span class="pl-ch">네이버 블로그</span><span class="pl-t">호치민 밤문화에 작은 홍콩이 있다? District K</span></a></li>
           </ul>
-        </article>
+        </div>
 
-        <article class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+        <div class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
           <div class="panel-copy">
             <h3>관리사 초이스, 광고와 실제</h3>
             <p>‘황제마사지’라는 이름만 보고 들어가면 금액이 달라집니다. 관리사를 고르는 방식, 2:1 코스의 의미, 팁까지 — 광고에 적힌 금액만 내면 되는지 확인하고 가세요. 이발소는 위생과 도구부터 보는 게 좋습니다.</p>
@@ -917,9 +930,9 @@
             <li><a href="https://blog.naver.com/dorishot1122/224453363696" target="_blank" rel="noopener"><span class="pl-ch">네이버 블로그</span><span class="pl-t">스타 이발소, 위생부터 서비스까지 리얼 리뷰</span></a></li>
             <li><a href="https://blog.naver.com/hochimin_lee/224473156275" target="_blank" rel="noopener"><span class="pl-ch">네이버 블로그</span><span class="pl-t">길거리 이발 — 의자 하나, 거울 하나면 영업 시작</span></a></li>
           </ul>
-        </article>
+        </div>
 
-        <article class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden>
+        <div class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden>
           <div class="panel-copy">
             <h3>숙소는 동선으로 고릅니다</h3>
             <p>1군은 첫 여행, 3군은 조용한 중심, 빈탄은 전망, 타오디엔은 장기 체류, 7군은 가족 여행. 풀빌라는 파티가 아니라 숙소라는 점을 잊으면 안 됩니다. 수영장과 BBQ는 되지만, 밤새 파티와 외부 손님은 규정에 막힙니다.</p>
@@ -934,9 +947,9 @@
             <li><a href="https://blog.naver.com/dorishot1122/224467404489" target="_blank" rel="noopener"><span class="pl-ch">네이버 블로그</span><span class="pl-t">풀빌라 밤문화, 어디까지 가능할까?</span></a></li>
             <li><a href="https://blog.naver.com/hochimin_lee/224468774886" target="_blank" rel="noopener"><span class="pl-ch">네이버 블로그</span><span class="pl-t">호치민 아파트 생활, 입주 첫날부터 알아두면 편한 것들</span></a></li>
           </ul>
-        </article>
+        </div>
 
-        <article class="panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" tabindex="0" hidden>
+        <div class="panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" tabindex="0" hidden>
           <div class="panel-copy">
             <h3>도착한 첫 10분이 여행의 인상을 정합니다</h3>
             <p>공항에서 그랩을 잡는 위치, 유심과 eSIM, 환전 순서, 입국신고 QR. 출발 전에 한 번만 읽어 두면 공항에서 헤매지 않습니다. 택시보다 그랩이, 환전은 금은방이 유리한 경우가 많습니다.</p>
@@ -951,7 +964,7 @@
             <li><a href="https://ktvlee.blogspot.com/2026/11/2026-45-qr.html" target="_blank" rel="noopener"><span class="pl-ch">구글 블로그</span><span class="pl-t">입국 가이드 — 45일 무비자·여권·QR코드</span></a></li>
             <li><a href="https://ktvlee.blogspot.com/2026/11/atm.html" target="_blank" rel="noopener"><span class="pl-ch">구글 블로그</span><span class="pl-t">환전 총정리 — 동 계산법·환전소·ATM 수수료</span></a></li>
           </ul>
-        </article>
+        </div>
       </div>
     </div>
   </section>
@@ -967,7 +980,7 @@
 
       <div class="g9-grid">
         <button class="g9-card" type="button" data-guide="stay" data-reveal>
-          <span class="g9-thumb"><img src="assets/guides/stay.jpg" alt="호치민 숙소 — 다크 차콜과 샴페인 골드 톤의 고층 아파트 거실" loading="lazy" width="1200" height="800"><span class="g9-no">01</span><span class="g9-tag">STAY</span></span>
+          <span class="g9-thumb"><img src="assets/guides/stay.webp" alt="호치민 숙소 — 다크 차콜과 샴페인 골드 톤의 고층 아파트 거실" loading="lazy" width="1200" height="800"><span class="g9-no">01</span><span class="g9-tag">STAY</span></span>
           <span class="g9-body">
             <strong class="g9-title">호치민 숙소</strong>
             <span class="g9-desc">아파트·풀빌라. 1군 1룸 1박 $68부터, 3룸 6인 $156부터.</span>
@@ -977,7 +990,7 @@
         </button>
 
         <button class="g9-card" type="button" data-guide="spa" data-reveal style="--d:.04s">
-          <span class="g9-thumb"><img src="assets/guides/spa.jpg" alt="호치민 마사지 — 촛불과 오일, 골드 포인트의 프라이빗 스파 룸" loading="lazy" width="1200" height="960"><span class="g9-no">02</span><span class="g9-tag">SPA</span></span>
+          <span class="g9-thumb"><img src="assets/guides/spa.webp" alt="호치민 마사지 — 촛불과 오일, 골드 포인트의 프라이빗 스파 룸" loading="lazy" width="1200" height="960"><span class="g9-no">02</span><span class="g9-tag">SPA</span></span>
           <span class="g9-body">
             <strong class="g9-title">호치민 마사지</strong>
             <span class="g9-desc">타이 60분 55만동부터. 일반 스파와 남성 전용을 구분해서.</span>
@@ -987,7 +1000,7 @@
         </button>
 
         <button class="g9-card" type="button" data-guide="barber" data-reveal style="--d:.08s">
-          <span class="g9-thumb"><img src="assets/guides/barber.jpg" alt="호치민 이발소 — 가죽 체어와 황동 조명의 남성 그루밍샵" loading="lazy" width="1200" height="960"><span class="g9-no">03</span><span class="g9-tag">BARBER</span></span>
+          <span class="g9-thumb"><img src="assets/guides/barber.webp" alt="호치민 이발소 — 가죽 체어와 황동 조명의 남성 그루밍샵" loading="lazy" width="1200" height="960"><span class="g9-no">03</span><span class="g9-tag">BARBER</span></span>
           <span class="g9-body">
             <strong class="g9-title">호치민 이발소</strong>
             <span class="g9-desc">커트가 아니라 그루밍. 기본 코스 40만동, 60~90분.</span>
@@ -997,7 +1010,7 @@
         </button>
 
         <button class="g9-card" type="button" data-guide="car" data-reveal style="--d:.12s">
-          <span class="g9-thumb"><img src="assets/guides/car.jpg" alt="호치민 렌터카 — 밤거리의 블랙 리무진 밴" loading="lazy" width="1200" height="800"><span class="g9-no">04</span><span class="g9-tag">CAR</span></span>
+          <span class="g9-thumb"><img src="assets/guides/car.webp" alt="호치민 렌터카 — 밤거리의 블랙 리무진 밴" loading="lazy" width="1200" height="800"><span class="g9-no">04</span><span class="g9-tag">CAR</span></span>
           <span class="g9-body">
             <strong class="g9-title">호치민 렌터카</strong>
             <span class="g9-desc">기사 포함 하루 차량. 7인승 $120, 공항 픽업 $100.</span>
@@ -1007,7 +1020,7 @@
         </button>
 
         <button class="g9-card" type="button" data-guide="casino" data-reveal style="--d:.16s">
-          <span class="g9-thumb"><img src="assets/guides/casino.jpg" alt="호치민 카지노 — 바카라 테이블과 골드 칩" loading="lazy" width="1200" height="800"><span class="g9-no">05</span><span class="g9-tag">CASINO</span></span>
+          <span class="g9-thumb"><img src="assets/guides/casino.webp" alt="호치민 카지노 — 바카라 테이블과 골드 칩" loading="lazy" width="1200" height="800"><span class="g9-no">05</span><span class="g9-tag">CASINO</span></span>
           <span class="g9-body">
             <strong class="g9-title">호치민 카지노</strong>
             <span class="g9-desc">외국인 전용, 24시간. 5성 호텔 안 6곳을 정리했습니다.</span>
@@ -1017,7 +1030,7 @@
         </button>
 
         <button class="g9-card" type="button" data-guide="golf" data-reveal style="--d:.2s">
-          <span class="g9-thumb"><img src="assets/guides/golf.jpg" alt="호치민 골프장 — 일출의 페어웨이와 야자수" loading="lazy" width="1200" height="675"><span class="g9-no">06</span><span class="g9-tag">GOLF</span></span>
+          <span class="g9-thumb"><img src="assets/guides/golf.webp" alt="호치민 골프장 — 일출의 페어웨이와 야자수" loading="lazy" width="1200" height="675"><span class="g9-no">06</span><span class="g9-tag">GOLF</span></span>
           <span class="g9-body">
             <strong class="g9-title">호치민 골프장</strong>
             <span class="g9-desc">트윈도브 27홀, 탄손녓 36홀 야간. 평일 $110~125.</span>
@@ -1027,7 +1040,7 @@
         </button>
 
         <button class="g9-card g9-card--live" type="button" data-guide="dining" data-reveal style="--d:.24s">
-          <span class="g9-thumb"><img src="assets/guides/dining-hutiu-shop.jpg" alt="호치민 맛집 — 34 Cô Bắc 후띠우 남방 노점, 밤에도 만석인 은색 테이블과 빨간 의자" loading="lazy" width="1200" height="900"><span class="g9-no">07</span><span class="g9-tag">DINING</span><span class="g9-real">실사</span></span>
+          <span class="g9-thumb"><img src="assets/guides/dining-hutiu-shop.webp" alt="호치민 맛집 — 34 Cô Bắc 후띠우 남방 노점, 밤에도 만석인 은색 테이블과 빨간 의자" loading="lazy" width="1200" height="900"><span class="g9-no">07</span><span class="g9-tag">DINING</span><span class="g9-real">실사</span></span>
           <span class="g9-body">
             <strong class="g9-title">호치민 맛집</strong>
             <span class="g9-desc">24시 후띠우부터 피자 4P's·분짜·반미·4군 해산물·3군 스테이크까지, 실사 12컷과 함께.</span>
@@ -1037,7 +1050,7 @@
         </button>
 
         <button class="g9-card" type="button" data-guide="money" data-reveal style="--d:.28s">
-          <span class="g9-thumb"><img src="assets/guides/exchange.jpg" alt="호치민 환전 — 어두운 대리석 위 베트남 동 지폐 다발" loading="lazy" width="1200" height="960"><span class="g9-no">08</span><span class="g9-tag">MONEY</span></span>
+          <span class="g9-thumb"><img src="assets/guides/exchange.webp" alt="호치민 환전 — 어두운 대리석 위 베트남 동 지폐 다발" loading="lazy" width="1200" height="960"><span class="g9-no">08</span><span class="g9-tag">MONEY</span></span>
           <span class="g9-body">
             <strong class="g9-title">호치민 환전</strong>
             <span class="g9-desc">공항은 교통비만, 나머지는 벤탄 금은방. 수수료 5% 차이.</span>
@@ -1047,7 +1060,7 @@
         </button>
 
         <button class="g9-card" type="button" data-guide="travel" data-reveal style="--d:.32s">
-          <span class="g9-thumb"><img src="assets/guides/travel.jpg" alt="호치민 여행정보 — 사이공강 건너 본 야경 스카이라인" loading="lazy" width="1200" height="800"><span class="g9-no">09</span><span class="g9-tag">TRAVEL</span></span>
+          <span class="g9-thumb"><img src="assets/guides/travel.webp" alt="호치민 여행정보 — 사이공강 건너 본 야경 스카이라인" loading="lazy" width="1200" height="800"><span class="g9-no">09</span><span class="g9-tag">TRAVEL</span></span>
           <span class="g9-body">
             <strong class="g9-title">호치민 여행정보</strong>
             <span class="g9-desc">통일궁 8만동, 미술관 3만동, 스카이뷰·구찌터널까지.</span>
@@ -1064,15 +1077,15 @@
           <span>사진을 누르면 맛집 가이드가 열립니다 — 실사 12컷</span>
         </div>
         <button class="g9-live-item" type="button" data-guide="dining">
-          <img src="assets/guides/dining-hutiu-shop.jpg" alt="34 Cô Bắc 후띠우 남방 노점 외관" loading="lazy" width="1200" height="900">
+          <img src="assets/guides/dining-hutiu-shop.webp" alt="34 Cô Bắc 후띠우 남방 노점 외관" loading="lazy" width="1200" height="900">
           <span class="g9-live-cap"><b>후띠우 남방 · 24시간</b><em>34 Cô Bắc · 오딧세이 도보 9분</em></span>
         </button>
         <button class="g9-live-item" type="button" data-guide="dining">
-          <img src="assets/guides/dining-hanam.jpg" alt="120 Bis Trần Hưng Đạo HANAM BBQ 외관" loading="lazy" width="1200" height="900">
+          <img src="assets/guides/dining-hanam.webp" alt="120 Bis Trần Hưng Đạo HANAM BBQ 외관" loading="lazy" width="1200" height="900">
           <span class="g9-live-cap"><b>하남돼지집 한식 고깃집</b><em>120 Bis Trần Hưng Đạo · 차 3분</em></span>
         </button>
         <button class="g9-live-item" type="button" data-guide="dining">
-          <img src="assets/guides/dining-ocloan-shop.jpg" alt="4군 129 Vĩnh Khánh Ốc Loan 해산물 노점" loading="lazy" width="1200" height="900">
+          <img src="assets/guides/dining-ocloan-shop.webp" alt="4군 129 Vĩnh Khánh Ốc Loan 해산물 노점" loading="lazy" width="1200" height="900">
           <span class="g9-live-cap"><b>4군 빈칸 해산물 거리</b><em>Ốc Loan · 차 3~5분</em></span>
         </button>
       </div>
@@ -1109,7 +1122,7 @@
   <!-- 가이드 원문(숨김) -->
   <div class="gd-src" hidden aria-hidden="true">
 
-    <div id="doc-stay" data-kicker="01 · STAY" data-title="호치민 숙소" data-img="assets/guides/stay.jpg" data-alt="호치민 숙소 아파트 내부" data-lead="아파트와 풀빌라. 인원과 일정에 맞춰 고르면 호텔보다 총액이 낮아지는 경우가 많습니다.">
+    <div id="doc-stay" data-kicker="01 · STAY" data-title="호치민 숙소" data-img="assets/guides/stay.webp" data-alt="호치민 숙소 아파트 내부" data-lead="아파트와 풀빌라. 인원과 일정에 맞춰 고르면 호텔보다 총액이 낮아지는 경우가 많습니다.">
       <div class="gd-stats">
         <div><span>1군 1룸</span><strong>$68~92</strong><em>1박 · 회원/비회원</em></div>
         <div><span>3룸 6인</span><strong>$156~192</strong><em>1박 · 주중/주말</em></div>
@@ -1171,7 +1184,7 @@
       </ul>
     </div>
 
-    <div id="doc-spa" data-kicker="02 · SPA" data-title="호치민 마사지" data-img="assets/guides/spa.jpg" data-alt="호치민 마사지 스파 룸" data-lead="일반 스파와 남성 전용은 코스도 가격도 다릅니다. 60·90·120분 중 실제 관리 시간을 확인하는 게 먼저입니다.">
+    <div id="doc-spa" data-kicker="02 · SPA" data-title="호치민 마사지" data-img="assets/guides/spa.webp" data-alt="호치민 마사지 스파 룸" data-lead="일반 스파와 남성 전용은 코스도 가격도 다릅니다. 60·90·120분 중 실제 관리 시간을 확인하는 게 먼저입니다.">
       <div class="gd-stats">
         <div><span>타이 60분</span><strong>55만동</strong><em>미우미우 1 기준</em></div>
         <div><span>90분</span><strong>70만동</strong><em>같은 지점</em></div>
@@ -1221,7 +1234,7 @@
       </ul>
     </div>
 
-    <div id="doc-barber" data-kicker="03 · BARBER" data-title="호치민 이발소" data-img="assets/guides/barber.jpg" data-alt="호치민 이발소 내부" data-lead="머리를 자르는 곳이 아니라 샴푸·두피·면도·얼굴·손발까지 받는 남성 관리샵입니다. 기본 코스 40만동이 기준선입니다.">
+    <div id="doc-barber" data-kicker="03 · BARBER" data-title="호치민 이발소" data-img="assets/guides/barber.webp" data-alt="호치민 이발소 내부" data-lead="머리를 자르는 곳이 아니라 샴푸·두피·면도·얼굴·손발까지 받는 남성 관리샵입니다. 기본 코스 40만동이 기준선입니다.">
       <div class="gd-stats">
         <div><span>기본 코스</span><strong>40만동</strong><em>60~90분</em></div>
         <div><span>영업</span><strong>07:30~23:00</strong><em>황제 이발소</em></div>
@@ -1271,7 +1284,7 @@
       </ul>
     </div>
 
-    <div id="doc-car" data-kicker="04 · CAR" data-img="assets/guides/car.jpg" data-alt="호치민 렌터카 리무진 밴" data-title="호치민 렌터카" data-lead="기사 포함 하루 차량입니다. 10시간·100km가 기본이고, 공항 픽업은 별도 요금으로 움직입니다.">
+    <div id="doc-car" data-kicker="04 · CAR" data-img="assets/guides/car.webp" data-alt="호치민 렌터카 리무진 밴" data-title="호치민 렌터카" data-lead="기사 포함 하루 차량입니다. 10시간·100km가 기본이고, 공항 픽업은 별도 요금으로 움직입니다.">
       <div class="gd-stats">
         <div><span>7인승 하루</span><strong>$120</strong><em>10시간 · 100km</em></div>
         <div><span>초과 요금</span><strong>$10/h · $1/km</strong><em>시간·거리 각각</em></div>
@@ -1326,7 +1339,7 @@
       </ul>
     </div>
 
-    <div id="doc-casino" data-kicker="05 · CASINO" data-title="호치민 카지노" data-img="assets/guides/casino.jpg" data-alt="호치민 카지노 바카라 테이블" data-lead="호치민 시내 카지노는 외국인 전용입니다. 5성 호텔 로비와 바로 연결된 6곳을 정리했습니다.">
+    <div id="doc-casino" data-kicker="05 · CASINO" data-title="호치민 카지노" data-img="assets/guides/casino.webp" data-alt="호치민 카지노 바카라 테이블" data-lead="호치민 시내 카지노는 외국인 전용입니다. 5성 호텔 로비와 바로 연결된 6곳을 정리했습니다.">
       <div class="gd-stats">
         <div><span>입장 조건</span><strong>여권 원본</strong><em>외국인 전용</em></div>
         <div><span>운영</span><strong>24시간</strong><em>La Victoire 기준</em></div>
@@ -1375,7 +1388,7 @@
       </ul>
     </div>
 
-    <div id="doc-golf" data-kicker="06 · GOLF" data-img="assets/guides/golf.jpg" data-alt="호치민 골프장 페어웨이" data-title="호치민 골프장" data-lead="도심 36홀 야간 라운딩부터 근교 27홀 프라이빗까지. 그린피와 캐디팁을 분리해서 보세요.">
+    <div id="doc-golf" data-kicker="06 · GOLF" data-img="assets/guides/golf.webp" data-alt="호치민 골프장 페어웨이" data-title="호치민 골프장" data-lead="도심 36홀 야간 라운딩부터 근교 27홀 프라이빗까지. 그린피와 캐디팁을 분리해서 보세요.">
       <div class="gd-stats">
         <div><span>트윈도브 평일</span><strong>$110~115</strong><em>주말 $145~150</em></div>
         <div><span>탄손녓 평일</span><strong>$120~125</strong><em>주말 $155~160</em></div>
@@ -1429,7 +1442,7 @@
       </ul>
     </div>
 
-    <div id="doc-dining" data-kicker="07 · DINING" data-title="호치민 맛집" data-img="assets/guides/dining-hutiu-shop.jpg" data-alt="34 Cô Bắc 후띠우 남방 노점 — 밤에도 만석인 은색 테이블과 빨간 의자" data-lead="24시간 후띠우부터 피자 4P's·분짜·반미, 4군 빈칸 해산물 거리까지. 주소와 영업시간을 확인한 곳만, 이실장이 직접 찍은 실사 12컷과 함께 정리했습니다.">
+    <div id="doc-dining" data-kicker="07 · DINING" data-title="호치민 맛집" data-img="assets/guides/dining-hutiu-shop.webp" data-alt="34 Cô Bắc 후띠우 남방 노점 — 밤에도 만석인 은색 테이블과 빨간 의자" data-lead="24시간 후띠우부터 피자 4P's·분짜·반미, 4군 빈칸 해산물 거리까지. 주소와 영업시간을 확인한 곳만, 이실장이 직접 찍은 실사 12컷과 함께 정리했습니다.">
       <div class="gd-stats">
         <div><span>24시 해장</span><strong>35,000동~</strong><em>34 Cô Bắc · 도보 9분</em></div>
         <div><span>4군 빈칸 거리</span><strong>차 3~5분</strong><em>해산물 · 맥주</em></div>
@@ -1440,52 +1453,52 @@
       <h3 class="gd-h3">이실장이 직접 찍은 실사 12컷</h3>
       <p class="gd-cap">아래 사진은 모두 이실장이 매장에서 직접 찍은 사진입니다. 생성 이미지가 아니고, 사진을 누르면 크게 볼 수 있습니다.</p>
       <div class="gd-gallery" data-gallery>
-        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-hutiu-shop.jpg" data-cap="실사 · 34 Cô Bắc 후띠우 남방, 밤에도 자리가 없습니다">
-          <img src="assets/guides/dining-hutiu-shop.jpg" alt="밤의 후띠우 남방 노점 — THÀNH ĐẠT 간판과 은색 테이블, 빨간 의자" loading="lazy" width="1200" height="900">
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-hutiu-shop.webp" data-cap="실사 · 34 Cô Bắc 후띠우 남방, 밤에도 자리가 없습니다">
+          <img src="assets/guides/dining-hutiu-shop.webp" alt="밤의 후띠우 남방 노점 — THÀNH ĐẠT 간판과 은색 테이블, 빨간 의자" loading="lazy" width="1200" height="900">
           <figcaption><span class="gg-badge">실사</span>후띠우 남방 · 34 Cô Bắc 노점</figcaption>
         </figure>
-        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-hutiu-bowl.jpg" data-cap="실사 · 후띠우 남방 — 물국수(후띠우 느억)와 비빔(후띠우 코)">
-          <img src="assets/guides/dining-hutiu-bowl.jpg" alt="후띠우 남방 상차림 — 물국수와 비빔 후띠우, 반미와 고추" loading="lazy" width="1200" height="900">
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-hutiu-bowl.webp" data-cap="실사 · 후띠우 남방 — 물국수(후띠우 느억)와 비빔(후띠우 코)">
+          <img src="assets/guides/dining-hutiu-bowl.webp" alt="후띠우 남방 상차림 — 물국수와 비빔 후띠우, 반미와 고추" loading="lazy" width="1200" height="900">
           <figcaption><span class="gg-badge">실사</span>물국수(느억)와 비빔(코) 한 상</figcaption>
         </figure>
-        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-hanam.jpg" data-cap="실사 · HANAM BBQ, 120 Bis Trần Hưng Đạo">
-          <img src="assets/guides/dining-hanam.jpg" alt="HANAM BBQ 외관 — 120 Bis Trần Hưng Đạo 간판" loading="lazy" width="1200" height="900">
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-hanam.webp" data-cap="실사 · HANAM BBQ, 120 Bis Trần Hưng Đạo">
+          <img src="assets/guides/dining-hanam.webp" alt="HANAM BBQ 외관 — 120 Bis Trần Hưng Đạo 간판" loading="lazy" width="1200" height="900">
           <figcaption><span class="gg-badge">실사</span>하남돼지집 · 120 Bis Trần Hưng Đạo</figcaption>
         </figure>
-        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-shop.jpg" data-cap="실사 · Ốc Loan, 129 Vĩnh Khánh — 4군 빈칸 해산물 거리">
-          <img src="assets/guides/dining-ocloan-shop.jpg" alt="Ốc Loan 노점 — 129 Vĩnh Khánh 간판과 주황 의자 테이블" loading="lazy" width="1200" height="900">
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-shop.webp" data-cap="실사 · Ốc Loan, 129 Vĩnh Khánh — 4군 빈칸 해산물 거리">
+          <img src="assets/guides/dining-ocloan-shop.webp" alt="Ốc Loan 노점 — 129 Vĩnh Khánh 간판과 주황 의자 테이블" loading="lazy" width="1200" height="900">
           <figcaption><span class="gg-badge">실사</span>Ốc Loan · 4군 빈칸 거리</figcaption>
         </figure>
-        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-scallop.jpg" data-cap="실사 · 치즈 가리비 구이와 버터 옥수수 소라">
-          <img src="assets/guides/dining-ocloan-scallop.jpg" alt="치즈 가리비 구이와 버터 옥수수 소라, 반미" loading="lazy" width="1200" height="900">
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-scallop.webp" data-cap="실사 · 치즈 가리비 구이와 버터 옥수수 소라">
+          <img src="assets/guides/dining-ocloan-scallop.webp" alt="치즈 가리비 구이와 버터 옥수수 소라, 반미" loading="lazy" width="1200" height="900">
           <figcaption><span class="gg-badge">실사</span>치즈 가리비 구이 · 버터 옥수수 소라</figcaption>
         </figure>
-        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-corn.jpg" data-cap="실사 · 버터 옥수수 소라와 반미, 옆은 오징어 볶음">
-          <img src="assets/guides/dining-ocloan-corn.jpg" alt="버터 옥수수 소라와 반미, 오징어 볶음 상차림" loading="lazy" width="1200" height="900">
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-corn.webp" data-cap="실사 · 버터 옥수수 소라와 반미, 옆은 오징어 볶음">
+          <img src="assets/guides/dining-ocloan-corn.webp" alt="버터 옥수수 소라와 반미, 오징어 볶음 상차림" loading="lazy" width="1200" height="900">
           <figcaption><span class="gg-badge">실사</span>버터 옥수수 소라 + 반미</figcaption>
         </figure>
-        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-veg.jpg" data-cap="실사 · 야채볶음, 가리비 구이와 함께 나옵니다">
-          <img src="assets/guides/dining-ocloan-veg.jpg" alt="브로콜리와 콜리플라워 야채볶음 접시" loading="lazy" width="1200" height="900">
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-veg.webp" data-cap="실사 · 야채볶음, 가리비 구이와 함께 나옵니다">
+          <img src="assets/guides/dining-ocloan-veg.webp" alt="브로콜리와 콜리플라워 야채볶음 접시" loading="lazy" width="1200" height="900">
           <figcaption><span class="gg-badge">실사</span>야채볶음 · 가리비 곁들임</figcaption>
         </figure>
-        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-squid.jpg" data-cap="실사 · 주꾸미·오징어 구이와 볶음밥">
-          <img src="assets/guides/dining-ocloan-squid.jpg" alt="주꾸미와 오징어 구이, 볶음밥" loading="lazy" width="900" height="1200">
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-ocloan-squid.webp" data-cap="실사 · 주꾸미·오징어 구이와 볶음밥">
+          <img src="assets/guides/dining-ocloan-squid.webp" alt="주꾸미와 오징어 구이, 볶음밥" loading="lazy" width="900" height="1200">
           <figcaption><span class="gg-badge">실사</span>주꾸미·오징어 구이 + 볶음밥</figcaption>
         </figure>
-        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-beefsteak-shop.jpg" data-cap="실사 · Beefsteak 100g, 2/108 Nguyễn Gia Thiều 골목 입구">
-          <img src="assets/guides/dining-beefsteak-shop.jpg" alt="Beefsteak 100g 골목 입구 간판 — 2/108 Nguyễn Gia Thiều" loading="lazy" width="1200" height="1003">
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-beefsteak-shop.webp" data-cap="실사 · Beefsteak 100g, 2/108 Nguyễn Gia Thiều 골목 입구">
+          <img src="assets/guides/dining-beefsteak-shop.webp" alt="Beefsteak 100g 골목 입구 간판 — 2/108 Nguyễn Gia Thiều" loading="lazy" width="1200" height="1003">
           <figcaption><span class="gg-badge">실사</span>Beefsteak 100g · 3군 골목 입구</figcaption>
         </figure>
-        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-beefsteak-menu.jpg" data-cap="실사 · 메뉴판 — 100g 65,000동 / 150g 86,000동 / 호주산·200g 109,000동, 소스 5종과 익힘 선택">
-          <img src="assets/guides/dining-beefsteak-menu.jpg" alt="Beefsteak 100g 메뉴판 — 메인코스·파스타·라이스 가격과 소스 5종" loading="lazy" width="1200" height="900">
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-beefsteak-menu.webp" data-cap="실사 · 메뉴판 — 100g 65,000동 / 150g 86,000동 / 호주산·200g 109,000동, 소스 5종과 익힘 선택">
+          <img src="assets/guides/dining-beefsteak-menu.webp" alt="Beefsteak 100g 메뉴판 — 메인코스·파스타·라이스 가격과 소스 5종" loading="lazy" width="1200" height="900">
           <figcaption><span class="gg-badge">실사</span>메뉴판 · 소스 5종과 가격</figcaption>
         </figure>
-        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-beefsteak-cheese.jpg" data-cap="실사 · 치즈 소스 비프스테이크 100g — 감자튀김·샐러드 곁들임">
-          <img src="assets/guides/dining-beefsteak-cheese.jpg" alt="치즈 소스를 올린 비프스테이크와 감자튀김, 샐러드" loading="lazy" width="900" height="1200">
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-beefsteak-cheese.webp" data-cap="실사 · 치즈 소스 비프스테이크 100g — 감자튀김·샐러드 곁들임">
+          <img src="assets/guides/dining-beefsteak-cheese.webp" alt="치즈 소스를 올린 비프스테이크와 감자튀김, 샐러드" loading="lazy" width="900" height="1200">
           <figcaption><span class="gg-badge">실사</span>치즈 소스 스테이크 100g</figcaption>
         </figure>
-        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-beefsteak-plate.jpg" data-cap="실사 · 소스를 달리한 네 접시 — 치즈·멀베리·BBQ, 모닝빵과 소스 볼">
-          <img src="assets/guides/dining-beefsteak-plate.jpg" alt="소스를 달리한 스테이크 네 접시와 모닝빵 바구니" loading="lazy" width="900" height="1200">
+        <figure class="gg" role="button" tabindex="0" data-full="assets/guides/dining-beefsteak-plate.webp" data-cap="실사 · 소스를 달리한 네 접시 — 치즈·멀베리·BBQ, 모닝빵과 소스 볼">
+          <img src="assets/guides/dining-beefsteak-plate.webp" alt="소스를 달리한 스테이크 네 접시와 모닝빵 바구니" loading="lazy" width="900" height="1200">
           <figcaption><span class="gg-badge">실사</span>소스 5종 · 네 접시 한 상</figcaption>
         </figure>
       </div>
@@ -1590,7 +1603,7 @@
       </ul>
     </div>
 
-    <div id="doc-money" data-kicker="08 · MONEY" data-title="호치민 환전" data-img="assets/guides/exchange.jpg" data-alt="호치민 환전 베트남 동 지폐" data-lead="공항에서는 그랩 요금만, 나머지는 시내 금은방에서. 같은 100만원도 수수료 5%에 9만5천원이 갈립니다.">
+    <div id="doc-money" data-kicker="08 · MONEY" data-title="호치민 환전" data-img="assets/guides/exchange.webp" data-alt="호치민 환전 베트남 동 지폐" data-lead="공항에서는 그랩 요금만, 나머지는 시내 금은방에서. 같은 100만원도 수수료 5%에 9만5천원이 갈립니다.">
       <div class="gd-stats">
         <div><span>500,000동</span><strong>≈ 25,000원</strong><em>2025년 기준</em></div>
         <div><span>공항 환전</span><strong>5~10% 손해</strong><em>도착층</em></div>
@@ -1642,7 +1655,7 @@
       </ul>
     </div>
 
-    <div id="doc-travel" data-kicker="09 · TRAVEL" data-title="호치민 여행정보" data-img="assets/guides/travel.jpg" data-alt="호치민 야경 스카이라인" data-lead="통일궁 8만동, 미술관 3만동, 스카이뷰와 구찌터널까지. 입장료와 소요 시간을 미리 알면 하루가 달라집니다.">
+    <div id="doc-travel" data-kicker="09 · TRAVEL" data-title="호치민 여행정보" data-img="assets/guides/travel.webp" data-alt="호치민 야경 스카이라인" data-lead="통일궁 8만동, 미술관 3만동, 스카이뷰와 구찌터널까지. 입장료와 소요 시간을 미리 알면 하루가 달라집니다.">
       <div class="gd-stats">
         <div><span>통일궁</span><strong>80,000동</strong><em>성인 · 07:00~18:00</em></div>
         <div><span>시 미술관</span><strong>30,000동</strong><em>성인 · 08:00~17:00</em></div>
@@ -2256,12 +2269,12 @@
 <footer class="footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <span class="brand-mark" aria-hidden="true"><img src="assets/odyssey-wing-mark.png" alt="" width="76" height="23" decoding="async"></span>
+      <span class="brand-mark" aria-hidden="true"><img src="assets/odyssey-wing-mark.webp" alt="" width="76" height="23" decoding="async"></span>
       <strong>사이공 이실장</strong>
       <p>호치민 1군 오딧세이 가라오케 이실장.<br>예약과 안내는 직접 받습니다.</p>
     </div>
     <div class="footer-col">
-      <h4>바로가기</h4>
+      <h2>바로가기</h2>
       <a href="#venue">오딧세이</a>
       <a href="#rooms">룸 13개</a>
       <a href="#price">주대 안내</a>
@@ -2271,14 +2284,14 @@
       <a href="#archive">블로그 아카이브</a>
     </div>
     <div class="footer-col">
-      <h4>채널</h4>
+      <h2>채널</h2>
       <a href="https://blog.naver.com/dorishot1122" target="_blank" rel="noopener">네이버 블로그</a>
       <a href="https://cafe.naver.com/hcmhp" target="_blank" rel="noopener">네이버 카페</a>
       <a href="https://ktvlee.blogspot.com/" target="_blank" rel="noopener">구글 블로그</a>
       <a href="https://www.youtube.com/channel/UCGZIS5F4MGjgzpOtOo_zHBA" target="_blank" rel="noopener">유튜브</a>
     </div>
     <div class="footer-col">
-      <h4>연락</h4>
+      <h2>연락</h2>
       <a href="tel:+821095161122"><svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-kr"></use></svg>KOREA 010-9516-1122</a>
       <a href="tel:+84931055185"><svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-vn"></use></svg>VIETNAM 093 105 5185</a>
       <a href="#contact" data-kakao><svg class="ic" aria-hidden="true"><use href="#i-kakao"></use></svg>KakaoTalk KTVLEE</a>
