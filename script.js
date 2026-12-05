@@ -172,7 +172,7 @@
       start();
     }
     function startWhenIdle() {
-      var go = function () { setTimeout(beginCarousel, 1000); };
+      var go = function () { setTimeout(beginCarousel, 3000); };
       if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 6000 });
       else setTimeout(go, 3500);
     }
