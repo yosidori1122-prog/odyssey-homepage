@@ -29,15 +29,27 @@
   var header = $('#header');
   var toTop = $('#toTop');
 
+  /* 스크롤마다 scrollHeight를 다시 읽으면 강제 레이아웃이 걸리므로 값을 캐시한다. */
+  var scrollMax = 0;
+  function measureScrollMax() {
+    scrollMax = document.documentElement.scrollHeight - window.innerHeight;
+  }
   function onScroll() {
     var y = window.scrollY || document.documentElement.scrollTop;
-    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var h = scrollMax;
     if (progress) progress.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
     if (header) header.classList.toggle('is-stuck', y > 12);
     if (toTop) toTop.classList.toggle('is-show', y > 700);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measureScrollMax(); onScroll(); }, { passive: true });
+  measureScrollMax();
   onScroll();
+  window.addEventListener('load', measureScrollMax);
+  window.addEventListener('load', function () {
+    setTimeout(measureScrollMax, 1500);
+    setTimeout(measureScrollMax, 4000);
+  });
 
   /* ---------- hero room slideshow ---------- */
   (function () {
@@ -80,7 +92,7 @@
               img.removeAttribute('data-src');
               img.removeAttribute('data-srcset');
             }
-            img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+            if (booted) { img.style.animation = 'none'; void img.offsetWidth; img.style.animation = ''; }
           }
         }
       });
