@@ -64,6 +64,7 @@
     var dots = dotsWrap ? $$('.hc-dot', dotsWrap) : [];
     var idx = 0;
     var timer = null;
+    var booted = false;
 
     function show(n, userAction) {
       idx = (n + slides.length) % slides.length;
@@ -90,7 +91,7 @@
       var cur = slides[idx];
       if (labelNo) labelNo.textContent = cur.getAttribute('data-no') || '';
       if (labelTxt) labelTxt.textContent = cur.getAttribute('data-label') || '';
-      warm(idx + 1);
+      if (booted) warm(idx + 1);
       if (userAction) restart();
     }
     function next() { show(idx + 1, true); }
@@ -149,7 +150,22 @@
     });
 
     show(0);
-    start();
+
+    /* 첫 화면 로딩이 끝난 뒤 유휴 시점에 캐러셀 시작 — 로딩 중 메인스레드 경합과
+       다음 슬라이드(수백 KB) 선다운로드를 뒤로 미룬다. */
+    function beginCarousel() {
+      if (reduceMotion || document.hidden) return;
+      booted = true;
+      warm(idx + 1);
+      start();
+    }
+    function startWhenIdle() {
+      var go = function () { setTimeout(beginCarousel, 1000); };
+      if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 6000 });
+      else setTimeout(go, 3500);
+    }
+    if (document.readyState === 'complete') startWhenIdle();
+    else window.addEventListener('load', startWhenIdle, { once: true });
   })();
 
   if (toTop) {
