@@ -433,7 +433,9 @@
       });
     }
 
-    render();
+    /* 첫 렌더(카드 65개 hidden 토글)는 파싱이 끝난 직후가 아니라 유휴 시점으로 미룬다. */
+    if ('requestIdleCallback' in window) requestIdleCallback(render, { timeout: 1500 });
+    else setTimeout(render, 300);
   }
 
   /* ---------- lightbox ---------- */
