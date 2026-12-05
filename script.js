@@ -118,7 +118,11 @@
       if (im.getAttribute('data-srcset')) pre.srcset = im.getAttribute('data-srcset');
       pre.src = im.getAttribute('data-src');
     }
-    window.addEventListener('load', function () { setTimeout(function () { warm(1); }, 1200); });
+    window.addEventListener('load', function () {
+      var warmNext = function () { setTimeout(function () { warm(1); }, 600); };
+      if ('requestIdleCallback' in window) requestIdleCallback(warmNext, { timeout: 5000 });
+      else setTimeout(warmNext, 4000);
+    });
 
     var hero = $('.hero');
     if (hero) {
