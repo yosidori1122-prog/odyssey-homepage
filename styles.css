@@ -1899,11 +1899,11 @@ a.c-value:hover{color:#FFD98F}
 
 /* ---------- 4번 마루부리 웹폰트 ---------- */
 @font-face{
-  font-family:'MaruBuri';font-weight:400;font-style:normal;font-display:swap;
+  font-family:'MaruBuri';font-weight:400;font-style:normal;font-display:block;
   src:url('assets/fonts/MaruBuri-Regular.woff2') format('woff2');
 }
 @font-face{
-  font-family:'MaruBuri';font-weight:700;font-style:normal;font-display:swap;
+  font-family:'MaruBuri';font-weight:700;font-style:normal;font-display:block;
   src:url('assets/fonts/MaruBuri-Bold.woff2') format('woff2');
 }
 
