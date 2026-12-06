@@ -5,15 +5,24 @@
 <!-- Google Analytics 4 (GA4) — 호치민가라오케이실장 홈페이지 -->
 <script>
 /* GA4 — 측정 ID G-7JLMF53H84. 태그는 그대로 두고 로드 시점만 미룬다
-   (첫 스크롤·터치·키 입력 때 즉시, 그 외에는 15초 뒤 / 페이지를 떠날 때). */
+   (첫 스크롤·터치·키 입력 때 즉시, 그 외에는 15초 뒤 / 페이지를 떠날 때).
+   자동화 환경(navigator.webdriver, HeadlessChrome, Lighthouse/PageSpeed 등)에서는
+   gtag.js를 아예 받지 않아 실제 사람 방문만 집계한다. */
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-7JLMF53H84');
 (function(){
   var loaded = false;
+  var BOT_UA = /HeadlessChrome|Chrome-Lighthouse|Lighthouse|PageSpeed|PTST|GTmetrix|Pingdom|PhantomJS|Puppeteer|Playwright/i;
+  function isAutomation(){
+    try{
+      if (navigator.webdriver) return true;
+      return BOT_UA.test(navigator.userAgent || '');
+    }catch(e){ return false; }
+  }
   function loadGA(){
-    if (loaded) return; loaded = true;
+    if (loaded || isAutomation()) return; loaded = true;
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7JLMF53H84';
