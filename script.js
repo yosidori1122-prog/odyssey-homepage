@@ -562,11 +562,11 @@
   var CTA =
     '<div class="gd-cta">' +
       '<a class="btn btn-line" href="#contact" data-kakao data-gd-contact><svg class="ic"><use href="#i-kakao"></use></svg> 카카오톡 KTVLEE</a>' +
-      '<a class="btn btn-line" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램 @KTVLEE</a>' +
+      '<a class="btn btn-line" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램 KTVLEE</a>' +
       '<a class="btn btn-line" href="tel:+84931055185"><svg class="ic"><use href="#i-phone"></use></svg> 베트남 093 105 5185</a>' +
       '<a class="btn btn-line" href="tel:+821095161122"><svg class="ic"><use href="#i-phone"></use></svg> 한국 010-9516-1122</a>' +
     '</div>' +
-    '<p class="gd-note">표기 가격과 운영시간은 2026년 12월 2일 확인 기준입니다. 현장 사정으로 바뀔 수 있으니 예약 전에 카카오톡 KTVLEE · 텔레그램 @KTVLEE · 베트남 093 105 5185 · 한국 010-9516-1122로 그날 기준을 확인해 드립니다.</p>';
+    '<p class="gd-note">표기 가격과 운영시간은 2026년 12월 2일 확인 기준입니다. 현장 사정으로 바뀔 수 있으니 예약 전에 카카오톡 KTVLEE · 텔레그램 KTVLEE · 베트남 093 105 5185 · 한국 010-9516-1122로 그날 기준을 확인해 드립니다.</p>';
 
   function openGuide(key) {
     var doc = document.getElementById('doc-' + key);
