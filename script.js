@@ -29,12 +29,17 @@
   var header = $('#header');
   var toTop = $('#toTop');
 
-  /* 스크롤마다 scrollHeight를 다시 읽으면 강제 레이아웃이 걸리므로 값을 캐시한다. */
+  /* 스크롤마다 scrollHeight를 다시 읽으면 강제 레이아웃이 걸리므로 값을 캐시한다.
+     문서 높이 측정(scrollHeight)은 그 자체로 전체 레이아웃을 강제하므로,
+     첫 화면 로딩 중에는 절대 읽지 않고 사용자가 실제로 스크롤한 뒤에만 잰다. */
   var scrollMax = 0;
+  var measured = false;
   function measureScrollMax() {
     scrollMax = document.documentElement.scrollHeight - window.innerHeight;
+    measured = true;
   }
   function onScroll() {
+    if (!measured) measureScrollMax();
     var y = window.scrollY || document.documentElement.scrollTop;
     var h = scrollMax;
     if (progress) progress.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
@@ -42,25 +47,12 @@
     if (toTop) toTop.classList.toggle('is-show', y > 700);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function () { measureScrollMax(); onScroll(); }, { passive: true });
-  /* 첫 실행에서 scrollHeight를 읽으면 문서 전체 레이아웃·스타일 계산이 한 번에 강제되어
-     첫 화면이 늦어진다. 첫 측정은 첫 페인트 이후 유휴 시점으로 미룬다. */
-  var measured = false;
-  function firstMeasure() {
-    if (measured) return;
-    measured = true;
-    measureScrollMax();
-    onScroll();
-  }
-  function afterIdle(fn, timeout) {
-    if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: timeout || 2000 });
-    else setTimeout(fn, 400);
-  }
-  if (document.readyState === 'complete') afterIdle(firstMeasure, 500);
-  else window.addEventListener('load', function () { afterIdle(firstMeasure, 600); }, { once: true });
+  window.addEventListener('resize', function () { if (measured) measureScrollMax(); onScroll(); }, { passive: true });
+  /* 스크롤을 시작한 뒤 늦게 로드된 이미지·폰트로 문서 높이가 바뀔 수 있어 몇 번 다시 잰다.
+     스크롤 전에는 재지 않아 로딩 구간에 강제 레이아웃이 생기지 않는다. */
   window.addEventListener('load', function () {
-    setTimeout(measureScrollMax, 1500);
-    setTimeout(measureScrollMax, 4000);
+    setTimeout(function () { if (measured) measureScrollMax(); }, 1500);
+    setTimeout(function () { if (measured) measureScrollMax(); }, 4000);
   });
 
   /* ---------- hero room slideshow ---------- */
