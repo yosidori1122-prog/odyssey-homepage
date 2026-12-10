@@ -43,9 +43,21 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { measureScrollMax(); onScroll(); }, { passive: true });
-  measureScrollMax();
-  onScroll();
-  window.addEventListener('load', measureScrollMax);
+  /* 첫 실행에서 scrollHeight를 읽으면 문서 전체 레이아웃·스타일 계산이 한 번에 강제되어
+     첫 화면이 늦어진다. 첫 측정은 첫 페인트 이후 유휴 시점으로 미룬다. */
+  var measured = false;
+  function firstMeasure() {
+    if (measured) return;
+    measured = true;
+    measureScrollMax();
+    onScroll();
+  }
+  function afterIdle(fn, timeout) {
+    if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: timeout || 2000 });
+    else setTimeout(fn, 400);
+  }
+  if (document.readyState === 'complete') afterIdle(firstMeasure, 500);
+  else window.addEventListener('load', function () { afterIdle(firstMeasure, 600); }, { once: true });
   window.addEventListener('load', function () {
     setTimeout(measureScrollMax, 1500);
     setTimeout(measureScrollMax, 4000);
