@@ -73,6 +73,22 @@ gtag('config', 'G-7JLMF53H84');
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/MaruBuri-Bold.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/room-01-hero-hfull.webp" imagesrcset="assets/room-01-hero-h800.webp 800w, assets/room-01-hero-h1100.webp 1100w, assets/room-01-hero-hfull.webp 1800w" imagesizes="100vw" fetchpriority="low">
 <link rel="stylesheet" href="styles.css?v=20261205c">
+<style>
+/* 2026-12-18 — 상단 메뉴에 서브페이지(/rooms/ · /price/ · /guide/) 링크 추가에 따른 헤더 간격 보정 */
+@media (min-width:1269px){
+  .header-in{gap:12px}
+  .nav{gap:0}
+  .nav a{padding:10px 5px;font-size:12.5px;letter-spacing:-.02em}
+  .nav a.nav-page{color:var(--gold-2);font-weight:700}
+  .nav a.nav-page:hover{color:#fff}
+  .nav a[href="/rooms/"]{margin-left:8px;padding-left:12px;border-left:1px solid var(--line-soft)}
+}
+@media (max-width:1268px){
+  .nav,.header-cta .btn-ghost,.header-cta .btn-tg{display:none}
+  .nav-toggle{display:block}
+  .mobile-nav{padding-top:176px}
+}
+</style>
 
 <script type="application/ld+json">
 {
@@ -221,6 +237,9 @@ gtag('config', 'G-7JLMF53H84');
       <a href="#archive">블로그</a>
       <a href="#totalguide">토탈 가이드</a>
       <a href="#faq">FAQ</a>
+      <a href="/rooms/" class="nav-page">13개 룸</a>
+      <a href="/price/" class="nav-page">정찰제 주대</a>
+      <a href="/guide/" class="nav-page">방문·예약 가이드</a>
     </nav>
 
     <div class="header-cta">
@@ -232,6 +251,9 @@ gtag('config', 'G-7JLMF53H84');
 </header>
 
 <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <a href="/rooms/">13개 룸 <span>Rooms</span></a>
+  <a href="/price/">정찰제 주대 <span>Price</span></a>
+  <a href="/guide/">방문·예약 가이드 <span>Guide</span></a>
   <a href="#venue">오딧세이 <span>Venue</span></a>
   <a href="#rooms">룸 13개 <span>Rooms</span></a>
   <a href="#price">주대 안내 <span>Price</span></a>
