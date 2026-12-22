@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/rooms/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/price/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -45,12 +45,40 @@
   </url>
   <url>
     <loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/guide/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/assets/odyssey-ext.jpg</image:loc>
       <image:title>오딧세이 가라오케 13 Yersin 입구 야경</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/group/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/assets/room-06.jpg</image:loc>
+      <image:title>오딧세이 가라오케 06 실버 그린 룸 — 5~6인 단체 접대</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/assets/odyssey-real-22.jpg</image:loc>
+      <image:title>오딧세이 가라오케 룸 내부 — 접대와 모임 자리</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/choice/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/assets/room-11.jpg</image:loc>
+      <image:title>오딧세이 가라오케 11 프로젝터 룸 — 출근·초이스 안내</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://xn--o39av1tyrde0i3kev8b3j707blnb372b.com/assets/room-12.jpg</image:loc>
+      <image:title>오딧세이 가라오케 12 핫핑크 룸 — 2~3인 테마 룸</image:title>
     </image:image>
   </url>
 </urlset>
