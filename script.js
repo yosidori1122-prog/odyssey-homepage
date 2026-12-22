@@ -663,3 +663,38 @@
     if (fig) { e.preventDefault(); openLight(fig); }
   });
 })();
+
+/* ============================================================
+   GA4 문의 버튼 클릭 계측 (contact_click) — 4개 페이지 공통
+   ============================================================ */
+(function () {
+  'use strict';
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('a, button') : null;
+    if (!el) return;
+    var href = el.getAttribute('href') || '';
+    var method = '';
+    if (el.hasAttribute('data-kakao')) {
+      method = 'kakao';
+    } else if (el.id === 'kakaoLaunch' || /^kakaotalk:/i.test(href)) {
+      method = 'kakao_app';
+    } else if (/^https?:\/\/(?:t\.me|telegram\.me)\//i.test(href)) {
+      method = 'telegram';
+    } else if (/^tel:/i.test(href)) {
+      var num = href.replace(/[^0-9+]/g, '');
+      if (num.indexOf('+84') === 0) method = 'phone_vn';
+      else if (num.indexOf('+82') === 0) method = 'phone_kr';
+      else method = 'phone';
+    } else if (el.hasAttribute('data-copy')) {
+      method = 'copy';
+    }
+    if (!method) return;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'contact_click', {
+        method: method,
+        link_url: href || (method === 'kakao' ? 'kakao:KTVLEE' : location.href),
+        page_path: location.pathname
+      });
+    }
+  });
+})();
