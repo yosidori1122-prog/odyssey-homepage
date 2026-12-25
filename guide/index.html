@@ -67,7 +67,7 @@ gtag('config', 'G-7JLMF53H84');
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/MaruBuri-Bold.woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=20261205c">
+<link rel="stylesheet" href="../styles.css?v=20261225a">
 <link rel="stylesheet" href="../subpage.css?v=20261218a">
 
 <script type="application/ld+json">
@@ -192,7 +192,7 @@ gtag('config', 'G-7JLMF53H84');
       <span class="topbar-sep" aria-hidden="true"></span>
       <a class="tb-contact" href="tel:+821095161122"><svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-kr"></use></svg><span class="tb-k">한국</span><b>010 9516 1122</b></a>
       <span class="topbar-sep" aria-hidden="true"></span>
-      <button class="tb-contact" type="button" data-kakao><svg class="ic"><use href="#i-kakao"></use></svg><span class="tb-k">카톡</span><b>KTVLEE</b><span class="sr-only"> 복사</span></button>
+      <button class="tb-contact" type="button" data-kakao><svg class="ic"><use href="#i-kakao"></use></svg><span class="tb-k">카톡</span><b>KTVLEE</b></button>
       <span class="topbar-sep" aria-hidden="true"></span>
       <a class="tb-contact" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg><span class="tb-k">텔레그램</span><b>KTVLEE</b></a>
     </div>
@@ -257,10 +257,11 @@ gtag('config', 'G-7JLMF53H84');
           호치민 1군 벤탄, <strong>13 Yersin</strong>에 있는 오딧세이 가라오케입니다. 방문 전 사전 예약이 필수인 만큼, 위치부터 연락 방법·예약 흐름·1부와 2부 시간까지 한 번에 정리했습니다. 출발 전에 편하게 연락 주세요.
         </p>
         <div class="subhero-actions" data-reveal style="--d:.18s">
-          <a class="btn btn-kakao" href="#contact" data-kakao><svg class="ic"><use href="#i-kakao"></use></svg> 카카오톡 예약</a>
-          <a class="btn btn-tg" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램 예약</a>
+          <a class="btn btn-kakao" href="#contact" data-kakao><svg class="ic"><use href="#i-kakao"></use></svg> 카톡 10초 문의</a>
+          <a class="btn btn-tg" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램 문의</a>
           <a class="btn btn-line" href="../price/">정찰제 주대 보기 <svg class="ic"><use href="#i-arrow-right"></use></svg></a>
         </div>
+        <p class="subhero-hint" data-reveal style="--d:.21s">아직 날짜가 안 정해지셨나요? 오늘 출근 인원·룸 여유·견적만 먼저 확인해 드립니다.</p>
         <ul class="subhero-facts" data-reveal style="--d:.24s">
           <li><svg class="ic"><use href="#i-pin"></use></svg> 13 Yersin, Ben Thanh, Q.1</li>
           <li><svg class="ic"><use href="#i-clock"></use></svg> 17:00 ~ 02:00</li>
@@ -391,6 +392,15 @@ gtag('config', 'G-7JLMF53H84');
           <p class="step-meta">13 Yersin, Ben Thanh, Q.1, Ho Chi Minh City</p>
         </li>
       </ol>
+
+      <!-- 중간 문의 블록 -->
+      <div class="midcta" data-reveal>
+        <p class="midcta-title">처음 방문이어도 괜찮습니다. 시간과 동선을 함께 잡아 드립니다.</p>
+        <div class="midcta-actions">
+          <a class="btn btn-kakao" href="#contact" data-kakao><svg class="ic" aria-hidden="true"><use href="#i-kakao"></use></svg>카톡 문의</a>
+          <a class="btn btn-tg" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-telegram"></use></svg>텔레그램 문의</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -652,6 +662,13 @@ gtag('config', 'G-7JLMF53H84');
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 모바일 고정 문의 바 (760px 이하 전용) -->
+<div class="cta-bar" role="complementary" aria-label="문의 바로가기">
+  <a class="btn btn-kakao" href="#contact" data-kakao><svg class="ic" aria-hidden="true"><use href="#i-kakao"></use></svg>카톡 10초 문의</a>
+  <a class="btn btn-tg" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-telegram"></use></svg>텔레그램</a>
+  <a class="btn btn-line cta-tel" href="tel:+821095161122" aria-label="전화 문의"><svg class="ic" aria-hidden="true"><use href="#i-phone"></use></svg></a>
+</div>
 
 <script src="../script.js?v=20261222a"></script>
 </body>

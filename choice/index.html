@@ -67,7 +67,7 @@ gtag('config', 'G-7JLMF53H84');
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/MaruBuri-Bold.woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=20261205c">
+<link rel="stylesheet" href="../styles.css?v=20261225a">
 <link rel="stylesheet" href="../subpage.css?v=20261222a">
 
 <script type="application/ld+json">
@@ -244,7 +244,7 @@ gtag('config', 'G-7JLMF53H84');
       <span class="topbar-sep" aria-hidden="true"></span>
       <a class="tb-contact" href="tel:+821095161122"><svg class="ic ic-flag" aria-hidden="true"><use href="#i-flag-kr"></use></svg><span class="tb-k">한국</span><b>010 9516 1122</b></a>
       <span class="topbar-sep" aria-hidden="true"></span>
-      <button class="tb-contact" type="button" data-kakao><svg class="ic"><use href="#i-kakao"></use></svg><span class="tb-k">카톡</span><b>KTVLEE</b><span class="sr-only"> 복사</span></button>
+      <button class="tb-contact" type="button" data-kakao><svg class="ic"><use href="#i-kakao"></use></svg><span class="tb-k">카톡</span><b>KTVLEE</b></button>
       <span class="topbar-sep" aria-hidden="true"></span>
       <a class="tb-contact" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg><span class="tb-k">텔레그램</span><b>KTVLEE</b></a>
     </div>
@@ -309,10 +309,11 @@ gtag('config', 'G-7JLMF53H84');
           오딧세이 가라오케의 저녁은 시간 순서가 분명합니다. 17:00부터 온 순서대로 1부 순번이 정해지고, <strong>19:00에 아가씨 출근이 완료</strong>되면 1부 초이스가 시작됩니다. 2부는 21:00~21:30 사이. 처음 방문해도 헷갈리지 않도록 그날의 흐름과 찍턴 방법, 자리에서의 매너를 정리했습니다.
         </p>
         <div class="subhero-actions" data-reveal style="--d:.18s">
-          <a class="btn btn-kakao" href="#contact" data-kakao><svg class="ic"><use href="#i-kakao"></use></svg> 카카오톡 예약</a>
-          <a class="btn btn-tg" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램 예약</a>
+          <a class="btn btn-kakao" href="#contact" data-kakao><svg class="ic"><use href="#i-kakao"></use></svg> 카톡 10초 문의</a>
+          <a class="btn btn-tg" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램 문의</a>
           <a class="btn btn-line" href="../group/">단체·접대 가이드 <svg class="ic"><use href="#i-arrow-right"></use></svg></a>
         </div>
+        <p class="subhero-hint" data-reveal style="--d:.21s">아직 날짜가 안 정해지셨나요? 오늘 출근 인원·룸 여유·견적만 먼저 확인해 드립니다.</p>
         <ul class="subhero-facts" data-reveal style="--d:.24s">
           <li><svg class="ic"><use href="#i-clock"></use></svg> 17:00 1부 순번 시작</li>
           <li><svg class="ic"><use href="#i-calendar"></use></svg> 18:30 찍턴 재입장</li>
@@ -389,6 +390,15 @@ gtag('config', 'G-7JLMF53H84');
         <svg class="ic"><use href="#i-check"></use></svg>
         <span>주중에는 40명 이상, 주말에는 80~90명 이상이 출근합니다. 출근 인원이 많을수록 선택의 폭이 넓어지며, 정확한 그날 출근 현황은 예약할 때 이실장이 안내해 드립니다.</span>
       </p>
+
+      <!-- 중간 문의 블록 -->
+      <div class="midcta" data-reveal>
+        <p class="midcta-title">오늘 출근 인원과 초이스 순번을 확인해 드릴까요?</p>
+        <div class="midcta-actions">
+          <a class="btn btn-kakao" href="#contact" data-kakao><svg class="ic" aria-hidden="true"><use href="#i-kakao"></use></svg>카톡 문의</a>
+          <a class="btn btn-tg" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-telegram"></use></svg>텔레그램 문의</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -695,6 +705,13 @@ gtag('config', 'G-7JLMF53H84');
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 모바일 고정 문의 바 (760px 이하 전용) -->
+<div class="cta-bar" role="complementary" aria-label="문의 바로가기">
+  <a class="btn btn-kakao" href="#contact" data-kakao><svg class="ic" aria-hidden="true"><use href="#i-kakao"></use></svg>카톡 10초 문의</a>
+  <a class="btn btn-tg" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-telegram"></use></svg>텔레그램</a>
+  <a class="btn btn-line cta-tel" href="tel:+821095161122" aria-label="전화 문의"><svg class="ic" aria-hidden="true"><use href="#i-phone"></use></svg></a>
+</div>
 
 <script src="../script.js?v=20261222a"></script>
 </body>

@@ -2327,3 +2327,41 @@ main > section:not(#top){content-visibility:auto;contain-intrinsic-size:auto 900
   .yt-short .yt-date{font-size:10px;margin-bottom:6px}
   .yt-short .yt-play.sm{width:46px;height:46px;font-size:16px}
 }
+
+/* ===== 2026-12-25 문의 버튼 전환력 개선 (1) 모바일 하단 고정 문의 바 · (2) 낮은 허들 문구 · (3) 중간 문의 블록 ===== */
+.cta-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:58;display:none;align-items:center;gap:8px;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(14,12,18,.94),rgba(8,7,10,.99));
+  border-top:1px solid var(--line);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 -16px 34px -18px rgba(0,0,0,.95);
+}
+.cta-bar .btn{flex:1 1 0;min-width:0;height:48px;padding:0 8px;font-size:13.5px;gap:6px;border-radius:14px}
+.cta-bar .btn .ic{font-size:16px}
+.cta-bar .cta-tel{flex:0 0 48px;padding:0;border-radius:14px}
+.hero-hint{margin:12px 0 0;max-width:620px;font-size:12.5px;line-height:1.6;color:var(--text-2);text-align:center}
+.subhero-hint{margin:12px 0 0;max-width:620px;font-size:12.5px;line-height:1.6;color:var(--text-2)}
+.midcta{
+  margin:34px auto 0;max-width:600px;padding:22px 20px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(180deg,rgba(217,184,106,.07),rgba(217,184,106,.02));text-align:center;
+}
+.midcta-title{margin:0 0 14px;font-family:var(--head);font-size:16px;font-weight:700;line-height:1.5;color:var(--gold-2)}
+.midcta-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:0 auto}
+.midcta-actions .btn{width:100%;min-width:0;height:48px;padding:0 10px;font-size:14px;gap:7px}
+@media (max-width:760px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  body:not(.nav-open) .cta-bar{display:flex}
+  body.nav-open .cta-bar{display:none}
+  .to-top{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+  .topbar-info{display:none}
+  .tb-contact{min-height:44px;padding-block:10px}
+  .hero-hint,.subhero-hint{text-align:center}
+  .midcta{padding:20px 16px}
+  .midcta-title{font-size:15px}
+}
+@media (max-width:380px){
+  .midcta-actions{grid-template-columns:1fr}
+  .cta-bar .btn{font-size:12.5px;gap:5px}
+}
