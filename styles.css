@@ -2365,3 +2365,36 @@ main > section:not(#top){content-visibility:auto;contain-intrinsic-size:auto 900
   .midcta-actions{grid-template-columns:1fr}
   .cta-bar .btn{font-size:12.5px;gap:5px}
 }
+
+/* ===== 2026-12-27 모바일 첫 화면 하단 고정 바(.cta-bar) 겹침 수정 =====
+   · 390×844 첫 화면: 안내 줄(.hero-hint/.subhero-hint)과 버튼이 바(top 779) 위로 오도록 모바일에서만 세로 여백을 줄인다.
+   · 서브페이지 액션 버튼은 380px 초과에서 홈 히어로와 같은 2열(첫 줄 카톡·텔레그램, 둘째 줄 전체 폭).
+   · 700px 이하 짧은 화면(예: 375×667)에서는 바가 버튼을 반쯤 가리지 않도록 버튼 블록을 첫 화면 아래로 내린다.
+   · 데스크탑(>760px) 규칙은 건드리지 않는다. */
+@media (max-width:760px) and (min-height:701px){
+  .hero{padding-top:24px}
+  .hero .eyebrow{margin-bottom:10px}
+  .hero-lead{margin-top:20px}
+  .hero-actions{margin-top:26px}
+  .hero-hint{margin-top:8px;line-height:1.5}
+  .hero-facts{margin-top:44px}
+  main .subhero{padding-top:18px}
+  main .crumb{margin-bottom:8px}
+  .subhero .eyebrow{margin-bottom:8px}
+  .subhero .subhero-lead{margin-top:12px;line-height:1.65}
+  .subhero .subhero-actions{margin-top:14px;gap:8px;grid-template-columns:1fr 1fr}
+  .subhero .subhero-actions .btn{height:46px}
+  .subhero .subhero-actions .btn:last-child{grid-column:1/-1}
+  .subhero-hint{margin-top:8px;line-height:1.45}
+  .subhero .subhero-facts{margin-top:10px}
+  main .subhero .subhero-in{gap:80px}
+}
+@media (max-width:380px) and (min-height:701px){
+  .subhero .subhero-actions{grid-template-columns:1fr}
+  .subhero .subhero-actions .btn:last-child{grid-column:auto}
+}
+@media (max-width:480px) and (max-height:700px){
+  .hero-lead{line-height:1.8}
+  .hero-actions{margin-top:76px}
+  .subhero .subhero-actions{margin-top:136px}
+}
