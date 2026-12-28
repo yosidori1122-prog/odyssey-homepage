@@ -281,60 +281,6 @@
     });
   });
 
-  /* ---------- kakao talk : copy ID → launch app → VIP guide ---------- */
-  var kkModal = $('#kakaoModal');
-  var kkLaunch = $('#kakaoLaunch');
-  var kkLastFocus = null;
-  var ua = navigator.userAgent || '';
-  var isAndroid = /Android/i.test(ua);
-  var isIOS = /iPhone|iPad|iPod/i.test(ua);
-  var isMobile = isAndroid || isIOS;
-  var KAKAO_SCHEME = 'kakaotalk://launch';
-  var KAKAO_INTENT = 'intent:#Intent;package=com.kakao.talk;action=android.intent.action.VIEW;end;';
-
-  function kakaoHref() { return isAndroid ? KAKAO_INTENT : KAKAO_SCHEME; }
-
-  function openKakaoModal() {
-    if (!kkModal) return;
-    kkLastFocus = document.activeElement;
-    if (kkLaunch) kkLaunch.setAttribute('href', kakaoHref());
-    kkModal.classList.add('is-open');
-    kkModal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('nav-open');
-    var x = $('#kakaoClose');
-    if (x) x.focus({ preventScroll: true });
-  }
-  function closeKakaoModal() {
-    if (!kkModal) return;
-    kkModal.classList.remove('is-open');
-    kkModal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('nav-open');
-    if (kkLastFocus && kkLastFocus.focus) kkLastFocus.focus({ preventScroll: true });
-  }
-  function launchKakaoApp() {
-    if (!isMobile) return;
-    try { window.location.href = kakaoHref(); } catch (err) { /* app not installed */ }
-  }
-  /* 정적·동적(가이드 모달) 카톡 버튼을 한 번에 처리하는 위임 핸들러 */
-  document.addEventListener('click', function (e) {
-    var el = e.target && e.target.closest ? e.target.closest('[data-kakao]') : null;
-    if (!el) return;
-    e.preventDefault();
-    copyText('KTVLEE').then(function (ok) {
-      openKakaoModal();
-      if (!ok) showToast('복사가 되지 않았습니다. <b>KTVLEE</b>를 직접 입력해 주세요.');
-      if (isMobile) setTimeout(launchKakaoApp, 280);
-    });
-  });
-  if (kkModal) {
-    $$('[data-close-kakao]', kkModal).forEach(function (el) {
-      el.addEventListener('click', closeKakaoModal);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && kkModal.classList.contains('is-open')) closeKakaoModal();
-    });
-  }
-
   /* ---------- guide tabs ---------- */
   var tabs = $$('.tab');
   var panels = $$('.panel');
@@ -532,7 +478,7 @@
 
   /* ---------- smooth anchor for data-copy anchors (already prevented) ---------- */
   $$('a[href^="#"]').forEach(function (link) {
-    if (link.hasAttribute('data-copy') || link.hasAttribute('data-kakao')) return;
+    if (link.hasAttribute('data-copy')) return;
     link.addEventListener('click', function (e) {
       var id = link.getAttribute('href');
       if (id === '#' || id.length < 2) return;
@@ -565,12 +511,12 @@
 
   var CTA =
     '<div class="gd-cta">' +
-      '<a class="btn btn-line" href="#contact" data-kakao data-gd-contact><svg class="ic"><use href="#i-kakao"></use></svg> 카카오톡 KTVLEE</a>' +
+      '<a class="btn btn-line" href="https://open.kakao.com/o/sGT3it3i" target="_blank" rel="noopener noreferrer" data-kakao data-gd-contact><svg class="ic"><use href="#i-kakao"></use></svg> 카카오톡 오픈채팅</a>' +
       '<a class="btn btn-line" href="https://t.me/KTVLEE" target="_blank" rel="noopener"><svg class="ic"><use href="#i-telegram"></use></svg> 텔레그램 KTVLEE</a>' +
       '<a class="btn btn-line" href="tel:+84931055185"><svg class="ic"><use href="#i-phone"></use></svg> 베트남 093 105 5185</a>' +
       '<a class="btn btn-line" href="tel:+821095161122"><svg class="ic"><use href="#i-phone"></use></svg> 한국 010-9516-1122</a>' +
     '</div>' +
-    '<p class="gd-note">표기 가격과 운영시간은 2026년 12월 2일 확인 기준입니다. 현장 사정으로 바뀔 수 있으니 예약 전에 카카오톡 KTVLEE · 텔레그램 KTVLEE · 베트남 093 105 5185 · 한국 010-9516-1122로 그날 기준을 확인해 드립니다.</p>';
+    '<p class="gd-note">표기 가격과 운영시간은 2026년 12월 2일 확인 기준입니다. 현장 사정으로 바뀔 수 있으니 예약 전에 카카오톡 오픈채팅 · 텔레그램 KTVLEE · 베트남 093 105 5185 · 한국 010-9516-1122로 그날 기준을 확인해 드립니다.</p>';
 
   function openGuide(key) {
     var doc = document.getElementById('doc-' + key);
@@ -676,8 +622,6 @@
     var method = '';
     if (el.hasAttribute('data-kakao')) {
       method = 'kakao';
-    } else if (el.id === 'kakaoLaunch' || /^kakaotalk:/i.test(href)) {
-      method = 'kakao_app';
     } else if (/^https?:\/\/(?:t\.me|telegram\.me)\//i.test(href)) {
       method = 'telegram';
     } else if (/^tel:/i.test(href)) {
@@ -692,7 +636,7 @@
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'contact_click', {
         method: method,
-        link_url: href || (method === 'kakao' ? 'kakao:KTVLEE' : location.href),
+        link_url: href || location.href,
         page_path: location.pathname
       });
     }
