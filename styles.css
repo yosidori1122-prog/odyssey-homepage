@@ -2398,3 +2398,16 @@ main > section:not(#top){content-visibility:auto;contain-intrinsic-size:auto 900
   .hero-actions{margin-top:76px}
   .subhero .subhero-actions{margin-top:136px}
 }
+
+/* ===== 2026-12-30 모바일 가이드 모달 표 유동폭 (390px에서 4열까지 잘림 0) =====
+   · 600px 이하(모달이 꽉 차는 구간): 540px 고정폭을 풀고 모달 내용 폭에 맞춘 유동폭으로 전환.
+   · 폰트·패딩만 축소, 4번째 열(마스테리 등)까지 한 화면에 들어오도록 마지막 열에 폭 지정.
+   · PC(>600px)의 940px 표 규칙은 건드리지 않는다. */
+@media (max-width:600px){
+  .gd-table-wrap{overflow-x:visible}
+  .gd-table{min-width:0;width:100%;font-size:11.5px}
+  .gd-table th{padding:8px 6px;font-size:10.5px;line-height:1.35;letter-spacing:-.02em;white-space:normal;word-break:keep-all}
+  .gd-table th:nth-child(4){width:30%}
+  .gd-table td{padding:8px 6px;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
+  .gd-table td span{font-size:9.8px;line-height:1.4}
+}

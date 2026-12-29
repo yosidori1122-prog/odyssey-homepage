@@ -277,3 +277,8 @@
   .header-in{gap:10px}
   .nav a{padding:10px 6px;font-size:12.5px}
 }
+
+/* ===== 2026-12-30 방문 전 사전 예약 필수 안내 (/price/ · /choice/ 상단 요약 패널) ===== */
+.subpanel-req{display:flex;gap:7px;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(217,184,106,.32);background:rgba(217,184,106,.07);font-size:11.8px;line-height:1.6;color:var(--gold-2);font-weight:600}
+.subpanel-req .ic{color:var(--gold);font-size:13px;flex:none;margin-top:3px}
+.subpanel-req b{color:#fff;font-weight:700}
